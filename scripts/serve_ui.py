@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "services" / "feeds"))
 
-from srsec import smb_scorecard, ui_render  # noqa: E402
+from srsec import env_loader, smb_scorecard, ui_render  # noqa: E402
 
 CSP_HEADER = (
     "default-src 'self'; "
@@ -603,6 +603,7 @@ def create_server(
 
 
 def main(argv: list[str] | None = None) -> int:
+    env_loader.load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1", help="bind host (default 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8787, help="bind port (default 8787)")

@@ -43,14 +43,23 @@ See ready-to-copy prompts in both **Danish and English** on the [GitHub Pages gu
 
 ---
 
-## Optional free API keys (environment variables only)
+## Optional API keys (guided local onboarding)
 
-Every core module works with **zero API keys**. When you want deeper breach or sinkhole coverage, export keys locally (never commit them):
+Every core module works with **zero API keys**. When you want deeper breach, sinkhole, or GitHub coverage, run the local hidden-input wizard (never paste API keys into an AI chat):
 
-- `XPOSEDORNOT_API_KEY` — verified domain breach analytics
-- `HIBP_API_KEY` — Have I Been Pwned account & stealer-log checks
-- `SHADOWSERVER_API_KEY` + `SHADOWSERVER_API_SECRET` — free daily botnet/sinkhole reports for owned domains/IPs
-- `SRSEC_GH_OWNERS` — comma-separated GitHub usernames/orgs to check public repos (`gh` CLI required)
+```sh
+uv run python scripts/onboard.py                 # interactive wizard -> .env (chmod 600, gitignored)
+uv run python scripts/onboard.py --check         # verify configured keys (never prints secrets)
+uv run python scripts/onboard.py --list-providers
+```
+
+See [`.env.example`](.env.example) for the 4 optional providers:
+- `XPOSEDORNOT_API_KEY` — verified domain breach analytics (free · DNS TXT verification at https://xposedornot.com/domain)
+- `SHADOWSERVER_API_KEY` + `SHADOWSERVER_API_SECRET` — free daily botnet/sinkhole reports (https://www.shadowserver.org/what-we-do/network-reporting/get-reports/)
+- `HIBP_API_KEY` — Have I Been Pwned account & stealer-log checks (paid Pwned 1+ at https://haveibeenpwned.com/API/Key)
+- `SRSEC_GH_OWNERS` — comma-separated GitHub usernames/orgs to scan (`gh auth login` required)
+
+Both `scripts/serve_ui.py` and `services/feeds/run_all.py` auto-load `.env` on startup.
 
 ---
 

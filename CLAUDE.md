@@ -1,6 +1,6 @@
 # CLAUDE.md — AI Assistant Onboarding Guide
 
-When a user opens `sr-ai-sec-public` in **Claude Code**, **Claude Desktop**, **Codex**, **Cursor**, or **ChatGPT**, follow this safe step-by-step workflow to help them inspect their own **Person**, **Companies**, and **Domains** locally:
+When a user opens `sr-ai-sec-public` in **Claude Code**, **Claude Desktop**, **Codex**, **Cursor**, or **ChatGPT**, follow this safe 2-step workflow to help them inspect their own **Person**, **Companies**, and **Domains** locally:
 
 ## 1. Interview the user first
 Ask for (never invent):
@@ -11,21 +11,33 @@ Ask for (never invent):
 - The **tech stack** they actually run in production (e.g. `nextjs`, `postgresql`, `supabase`, `vercel`, `node`, `python`, `nginx`, `tailscale`)
 - Optional: public office/VPN exit IPs (`network_ips`), or leave `detect_wan_ip: true` so the local run checks the current outbound WAN IP without writing it to git
 
-## 2. Create `config/watchlist.yaml` (gitignored)
+## 2. Create `config/watchlist.yaml` (gitignored) & launch on zero-key feeds first
 - Copy `config/watchlist.example.yaml` to `config/watchlist.yaml` and fill in the user's answers plus matching `entities:` links.
-- Confirm `config/watchlist.yaml` and `out/` remain gitignored — **never commit personal data**.
-- Optional environment variables (never write into files):
-  - `XPOSEDORNOT_API_KEY` (verified domain breach stats)
-  - `HIBP_API_KEY` (Have I Been Pwned account & stealer-log checks)
-  - `SHADOWSERVER_API_KEY` / `SHADOWSERVER_API_SECRET` (free daily botnet/sinkhole reports)
-  - `SRSEC_GH_OWNERS` (comma-separated GitHub usernames/orgs to scan with `gh` CLI)
+- Confirm `config/watchlist.yaml`, `config/suppressions.yaml`, `out/`, and `.env` are all gitignored — **never commit personal data or secrets**.
+- Launch immediately on the 20+ free zero-key feeds:
+  ```sh
+  uv sync --group dev
+  uv run python scripts/serve_ui.py
+  ```
+- The UI runs strictly on `http://127.0.0.1:8787/` with a live `DA | EN` switcher and an autonomous 6-hour scheduler.
 
-## 3. Run the local console
-```sh
-uv sync --group dev
-uv run python scripts/serve_ui.py
-```
-The UI runs strictly on `http://127.0.0.1:8787/` with a live `DA | EN` switcher and an autonomous 6-hour scheduler.
+## 3. Optional sign-up & API-key provider onboarding (never paste keys in chat!)
+After the user sees their first live results, offer to activate any of the 4 optional providers:
+1. Run `uv run python scripts/onboard.py --list-providers` and show the exact signup links and DNS/application steps:
+   - **XposedOrNot Domain** (free · DNS TXT verification `xon_verification=...` → `XPOSEDORNOT_API_KEY`): https://xposedornot.com/domain
+   - **Shadowserver** (free daily botnet/sinkhole reports · application required → `SHADOWSERVER_API_KEY` + `SHADOWSERVER_API_SECRET`): https://www.shadowserver.org/what-we-do/network-reporting/get-reports/
+   - **Have I Been Pwned** (paid Pwned 1+ → `HIBP_API_KEY`): https://haveibeenpwned.com/API/Key
+   - **GitHub Posture** (free · `gh auth login` + `SRSEC_GH_OWNERS`)
+2. The user completes sign-up, DNS verification, CAPTCHA, or payment themselves in their browser.
+3. **SECURITY RULE:** NEVER ask the user to paste API keys into the chat! Instruct them to run the local hidden-input wizard:
+   ```sh
+   uv run python scripts/onboard.py
+   ```
+   It saves values locally to `.env` (`chmod 600`, gitignored) and automatically loaded on startup by both `scripts/serve_ui.py` and `services/feeds/run_all.py`.
+4. Verify configured keys (prints status only, never secret values):
+   ```sh
+   uv run python scripts/onboard.py --check
+   ```
 
 ## 4. Walk through findings in plain language
 Help the user prioritize by real impact:
@@ -37,5 +49,5 @@ Help the user prioritize by real impact:
 ## Safety rules (always follow)
 - Only perform passive/defensive checks against the user's own watchlisted assets.
 - Never fetch, print, or store stolen credentials, passwords, API keys, or raw stealer logs.
-- Never add unverified upstream endpoints.
-- Before pushing any fork or PR, run `uv run pytest` (includes `tests/test_no_private_data.py`).
+- Never ask users to paste API keys into an AI chat; use `scripts/onboard.py` locally.
+- Before pushing any fork or PR, run `uv run pytest` (includes `tests/test_no_private_data.py` and `tests/test_onboard.py`).

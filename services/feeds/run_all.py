@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
 from srsec import (  # noqa: E402
-    advisories, breaches, correlate as correlate_mod, deep_scan, dnstwist_lookalikes, github_posture, hibp, hudsonrock,
+    advisories, breaches, correlate as correlate_mod, deep_scan, dnstwist_lookalikes, env_loader, github_posture, hibp, hudsonrock,
     identity_intel, infected_machines, mail_audit, osint_footprint, pocindex_kev, ransomware, reputation, sbom_audit,
     shadowserver, smb_scorecard, ssvc, suppressions as suppressions_mod, surface_deep, surface_monitor,
     telegram_preview, universe_context, xon_domain,
@@ -434,6 +434,7 @@ def prune_ssvc_table(digest: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    env_loader.load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--watchlist", default="config/watchlist.yaml")
     ap.add_argument("--format", choices=["markdown", "json"], default="markdown")
