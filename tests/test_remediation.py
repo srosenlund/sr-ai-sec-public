@@ -55,7 +55,7 @@ def test_playbooks_are_tailored():
     assert "max-age=31536000" in rems[("domain:northstar.example", "hsts_disabled")]["copy_paste_fix"]
     breach = rems[("email:alex-work", "email_breach")]
     assert "ingen adgangskoder eksponeret" in breach["copy_paste_fix"]
-    assert rems[("email:alex-work", "hibp_awaiting_key")]["copy_paste_fix"].startswith("Gem HIBP_API_KEY i Bitwarden (folder: grok)")
+    assert rems[("email:alex-work", "hibp_awaiting_key")]["copy_paste_fix"].startswith("Sæt HIBP_API_KEY i miljøet")
     kev = [r for r in _corr()["remediations"] if r["finding_kind"] == "kev_ssvc_act"]
     assert kev and "CVE-2026-9999" in kev[0]["copy_paste_fix"] and "nvd.nist.gov" in kev[0]["copy_paste_fix"]
     look = rems[("domain:acme-labs.example", "lookalike_registered")]

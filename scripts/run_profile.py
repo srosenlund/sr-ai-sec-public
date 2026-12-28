@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-tenant runner for sr-sec-app watchlist profiles.
+"""Multi-tenant runner for sr-ai-sec-public watchlist profiles.
 
 Runs services/feeds/run_all.py against either:
   - a saved profile in watchlists/<name>.yaml (`--profile <name>`), or

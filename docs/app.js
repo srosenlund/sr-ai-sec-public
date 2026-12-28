@@ -7,8 +7,29 @@
         setup: "Kom i gang",
         pillars: "3 søjler",
         darkweb: "Darkweb & C2",
+        screenshots: "Screenshots",
         sources: "Kilder",
         console: "Konsollen",
+      },
+      shots: {
+        badge: "Demo-data · Fiktiv dansk SMV (NordicSafe ApS / Maja Lindholm)",
+        title: "Se konsollen i aktion",
+        sub: "Ægte 1440×900 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.",
+        openFull: "Åbn fuld størrelse ↗",
+        tOverview: "Overblik",
+        tFindings: "Fund & kontekst",
+        tInfected: "Inficerede maskiner",
+        tSurface: "Domæner & Deep Scan",
+        tScorecard: "SMB-scorecard",
+        tSbom: "SBOM / OSV.dev",
+        items: {
+          overview: { t: "Overblik", d: "Samlet risikoscore pr. entitet (person, selskab, domæner, mail), 4 balancerede KPI-kort og 14-dages trendkurve." },
+          findings: { t: "Fund & \"Hvor i dit univers?\"", d: "Nginx CVE-2026-123007 afsløres automatisk som watchlist-støj (0 af 3 live hosts) og nedjusteres til Lav med konkret forklaring." },
+          infected: { t: "Inficerede maskiner (Darkweb-bro)", d: "Hudson Rock Cavalier på domæner, mails og kontor-IP samt Feodo C2, Spamhaus DROP, Emerging Threats, CINS Army og lokal macOS-posture." },
+          surface: { t: "Domæner & Deep Scan", d: "Komplet domæne- og header-matrix (HSTS/CSP/XFO/XCTO/RP), subdomæne-discovery og dyb JS/API/sourcemap-scanning." },
+          scorecard: { t: "SMB-scorecard (CIS IG1 / NIS2)", d: "12-kontrol compliance-matrix mappet til CIS Controls IG1, NIS2 Art. 21 og Cyberforsikring med printbar 1-sides PDF." },
+          scorecard_sbom: { t: "SBOM / Dependency-CVE'er (OSV.dev)", d: "Præcise sårbarhedstræf direkte mod package-lock.json og uv.lock med konkrete fixed versioner." },
+        },
       },
       hero: {
         eyebrow: "Open-source blueprint · 100 % lokal · MIT",
@@ -162,8 +183,29 @@ uv run python scripts/serve_ui.py`,
         setup: "Get started",
         pillars: "3 pillars",
         darkweb: "Darkweb & C2",
+        screenshots: "Screenshots",
         sources: "Sources",
         console: "Console",
+      },
+      shots: {
+        badge: "Demo data · Fictional Danish SMB (NordicSafe ApS / Maja Lindholm)",
+        title: "See the console in action",
+        sub: "Real 1440×900 screenshots from the local Falcon-inspired UI running a 100% fictional demo profile — click a tab to explore each view.",
+        openFull: "Open full size ↗",
+        tOverview: "Overview",
+        tFindings: "Findings & context",
+        tInfected: "Infected Machines",
+        tSurface: "Domains & Deep Scan",
+        tScorecard: "SMB Scorecard",
+        tSbom: "SBOM / OSV.dev",
+        items: {
+          overview: { t: "Overview", d: "Unified risk scores per entity (person, company, domains, email), 4 balanced KPI cards, and a 14-day trend curve." },
+          findings: { t: "Findings & \"Where in your universe?\"", d: "Nginx CVE-2026-123007 is automatically flagged as watchlist-only noise (0 of 3 live hosts) and downgraded to Low with clear reasoning." },
+          infected: { t: "Infected Machines (Darkweb bridge)", d: "Hudson Rock Cavalier across domains, emails, and office IP plus Feodo C2, Spamhaus DROP, Emerging Threats, CINS Army, and local macOS posture." },
+          surface: { t: "Domains & Deep Scan", d: "Domain & header matrix (HSTS/CSP/XFO/XCTO/RP), subdomain discovery, and deep JS/API/sourcemap crawling." },
+          scorecard: { t: "SMB Scorecard (CIS IG1 / NIS2)", d: "12-control compliance matrix mapped to CIS Controls IG1, NIS2 Art. 21, and Cyber Insurance with printable 1-page PDF." },
+          scorecard_sbom: { t: "SBOM / Dependency CVEs (OSV.dev)", d: "Exact vulnerability matches against package-lock.json and uv.lock with concrete fixed versions." },
+        },
       },
       hero: {
         eyebrow: "Open-source blueprint · 100% local · MIT",
@@ -348,6 +390,7 @@ uv run python scripts/serve_ui.py`,
 
   let lang = (navigator.language || "en").toLowerCase().startsWith("da") ? "da" : "en";
   let setupTab = "claude";
+  let shotTab = "overview";
   let sourceCat = "all";
   let sourceQuery = "";
 
@@ -394,7 +437,30 @@ uv run python scripts/serve_ui.py`,
     }
 
     renderSetupPanel();
+    renderShotPanel();
     renderSources();
+  }
+
+  function renderShotPanel() {
+    const tr = I18N[lang].shots;
+    const item = tr.items[shotTab] || tr.items.overview;
+    const src = `./assets/${shotTab}.png`;
+    const imgEl = document.getElementById("shot-img");
+    const linkEl = document.getElementById("shot-img-link");
+    const fullEl = document.getElementById("shot-full-link");
+    const tEl = document.getElementById("shot-cap-title");
+    const dEl = document.getElementById("shot-cap-desc");
+    if (imgEl) {
+      imgEl.setAttribute("src", src);
+      imgEl.setAttribute("alt", item.t);
+    }
+    if (linkEl) linkEl.setAttribute("href", src);
+    if (fullEl) fullEl.setAttribute("href", src);
+    if (tEl) tEl.textContent = item.t + " —";
+    if (dEl) dEl.textContent = item.d;
+    document.querySelectorAll("[data-shot]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-shot") === shotTab);
+    });
   }
 
   function renderSetupPanel() {
@@ -444,6 +510,13 @@ uv run python scripts/serve_ui.py`,
     btn.addEventListener("click", () => {
       setupTab = btn.getAttribute("data-setup-tab") || "claude";
       renderSetupPanel();
+    });
+  });
+
+  document.querySelectorAll("[data-shot]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shotTab = btn.getAttribute("data-shot") || "overview";
+      renderShotPanel();
     });
   });
 

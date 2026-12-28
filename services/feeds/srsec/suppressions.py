@@ -1,4 +1,4 @@
-"""Central false-positive and baseline suppression rules for sr-sec-app.
+"""Central false-positive and baseline suppression rules for sr-ai-sec-public.
 
 Shared across correlate.py, compact JSON snapshots (scripts/page_snapshot.py), and
 the local web UI so all surfaces agree on active vs. suppressed findings.

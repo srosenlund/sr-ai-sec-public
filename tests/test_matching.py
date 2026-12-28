@@ -23,7 +23,7 @@ def test_domains():
 
 def test_keyword():
     assert text_mentions_keyword("Alex Morgan ApS", "alex morgan")
-    assert not text_mentions_keyword("Rosenlundvej", "alex morgan")
+    assert not text_mentions_keyword("Morganvej", "alex morgan")
 
 
 def test_watchlist_example():

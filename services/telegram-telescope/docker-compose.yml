@@ -1,19 +1,13 @@
-# TeleScope for sr-sec-app. Built locally from the pinned submodule.
-# Upstream publishes no image, so there is no upstream "image:" to pull.
+# Optional TeleScope configuration for sr-ai-sec-public.
+# Upstream repository (not vendored): https://github.com/controllocked/TeleScope
+# Clone it into ./vendor/TeleScope if you want optional login-based monitoring on a dedicated account.
 services:
   telescope:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: sr-sec-app/telescope:local
+    build: .
+    image: sr-ai-sec-public/telescope:local
+    restart: "no"
     env_file:
       - .env
     volumes:
-      # TeleScope reads /app/config.json
       - ./config/config.json:/app/config.json:ro
-      # session file (/data/telescope.session), SQLite audit db, logs
-      - ./data:/data
-      - ./data/logs:/app/logs
-    stdin_open: true
-    tty: true
-    restart: unless-stopped
+      - ./data:/app/data

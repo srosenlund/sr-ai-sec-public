@@ -1,1 +1,1 @@
-"""sr-sec-app feed collectors (zero-auth public CTI sources)."""
+"""sr-ai-sec-public feed collectors (zero-auth public CTI sources)."""

@@ -7,6 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = (
     "stefanrosenlund",
+    "rosenlund.dk",
+    "stefan.rosenlund",
+    "stefan's",
+    "rosenlundvej",
     "truecollective",
     "dreamerscollective",
     "craftiveaps",
@@ -22,6 +26,11 @@ FORBIDDEN = (
     "sr-wealth",
     "sr-ops-os",
     "grok bot",
+    "bitwarden",
+    "folder: grok",
+    "/users/",
+    "sr-sec-app",
+    "fleet/catalog.json",
 )
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".cache", "out", "node_modules"}
 TEXT_SUFFIXES = {

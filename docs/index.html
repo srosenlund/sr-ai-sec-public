@@ -23,6 +23,7 @@
         <a href="#setup" data-i18n="nav.setup">Kom i gang</a>
         <a href="#pillars" data-i18n="nav.pillars">3 søjler</a>
         <a href="#darkweb" data-i18n="nav.darkweb">Darkweb &amp; C2</a>
+        <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
         <a href="#sources" data-i18n="nav.sources">Kilder</a>
         <a href="#console" data-i18n="nav.console">Konsollen</a>
       </nav>
@@ -201,6 +202,41 @@
         <div class="callout-ethics">
           <strong data-i18n="darkweb.ethicsTitle">Streng dataminimering &amp; etik:</strong>
           <span data-i18n="darkweb.ethicsBody">App'en henter og gemmer aldrig stjålne kodeord, cookies eller rå stealer-logs. Kun maskerede uddrag, tællinger, malware-familie, OS og dato bevares. Brug udelukkende konsollen på egne eller godkendte aktiver.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Screenshots -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="demo-badge" data-i18n="shots.badge">Demo-data · Fiktiv dansk SMV (NordicSafe ApS / Maja Lindholm)</div>
+          <h2 data-i18n="shots.title">Se konsollen i aktion</h2>
+          <p data-i18n="shots.sub">Ægte 1440×900 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" id="shot-tabs">
+          <button type="button" class="tab-btn active" data-shot="overview" role="tab" data-i18n="shots.tOverview">Overblik</button>
+          <button type="button" class="tab-btn" data-shot="findings" role="tab" data-i18n="shots.tFindings">Fund &amp; kontekst</button>
+          <button type="button" class="tab-btn" data-shot="infected" role="tab" data-i18n="shots.tInfected">Inficerede maskiner</button>
+          <button type="button" class="tab-btn" data-shot="surface" role="tab" data-i18n="shots.tSurface">Domæner &amp; Deep Scan</button>
+          <button type="button" class="tab-btn" data-shot="scorecard" role="tab" data-i18n="shots.tScorecard">SMB-scorecard</button>
+          <button type="button" class="tab-btn" data-shot="scorecard_sbom" role="tab" data-i18n="shots.tSbom">SBOM / OSV.dev</button>
+        </div>
+
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">http://127.0.0.1:8787/</span>
+            <a id="shot-full-link" href="./assets/overview.png" target="_blank" rel="noopener noreferrer" class="browser-open" data-i18n="shots.openFull">Åbn fuld størrelse ↗</a>
+          </div>
+          <a id="shot-img-link" href="./assets/overview.png" target="_blank" rel="noopener noreferrer" class="shot-stage">
+            <img id="shot-img" src="./assets/overview.png" alt="Overview screenshot" loading="lazy">
+          </a>
+          <div class="shot-caption">
+            <strong id="shot-cap-title"></strong>
+            <span id="shot-cap-desc"></span>
+          </div>
         </div>
       </div>
     </section>

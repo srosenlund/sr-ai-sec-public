@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only watchlist drift detector against fleet/catalog.json and sibling repos.
+"""Read-only watchlist drift detector against service catalog JSON and sibling repos.
 
-Scans fleet/catalog.json for live/gated domains and sibling repos for package.json,
+Scans service catalog JSON for live/gated domains and sibling repos for package.json,
 pyproject.toml and Dockerfile technology signals, then prints a markdown or JSON diff
 against config/watchlist.yaml so the watchlist stays current without editing it blindly.
 """
@@ -71,7 +71,7 @@ def _canonical_tech(item: str) -> str:
 
 
 def scan_fleet_catalog(catalog_path: Path) -> tuple[set[str], set[str], set[str]]:
-    """Return (apex_domains, custom_subdomains, tech_signals) from fleet/catalog.json."""
+    """Return (apex_domains, custom_subdomains, tech_signals) from service catalog JSON."""
     if not catalog_path.exists():
         return set(), set(), set()
     try:
@@ -179,7 +179,7 @@ def diff_watchlist(
 
 
 def render_markdown(diff: dict) -> str:
-    lines = ["# sr-sec-app watchlist sync diff (read-only)", ""]
+    lines = ["# sr-ai-sec-public watchlist sync diff (read-only)", ""]
     if not diff["fleet_catalog_found"]:
         lines.append(f"Fleet catalog ikke fundet: `{diff['fleet_catalog']}`")
         lines.append("")

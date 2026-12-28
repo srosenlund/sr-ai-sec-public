@@ -43,7 +43,7 @@ def _esc(s) -> str:
 
 def render_markdown(digest: dict) -> str:
     wl = digest["watchlist"]
-    out = ["# sr-sec-app CTI digest", "",
+    out = ["# sr-ai-sec-public CTI digest", "",
            f"Generated {digest['generated']} · window {digest['days']} days · "
            f"domains: {', '.join(wl['domains']) or '-'} · stack: {', '.join(wl['tech_stack']) or '-'}", ""]
 

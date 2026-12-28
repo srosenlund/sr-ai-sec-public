@@ -1,6 +1,6 @@
-"""Backend helpers and standalone HTML bundler for the local sr-sec-app web UI.
+"""Backend helpers and standalone HTML bundler for the local sr-ai-sec-public web UI.
 
-Pure Python stdlib plus PyYAML (already required by sr-sec-app).
+Pure Python stdlib plus PyYAML (already required by sr-ai-sec-public).
 Never returns or embeds secret environment variable values — only booleans
 indicating whether optional API keys are configured.
 """

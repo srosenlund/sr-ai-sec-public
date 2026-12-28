@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diff-alert helper for the scheduled sr-sec-app routine.
+"""Diff-alert helper for the scheduled sr-ai-sec-public routine.
 
 Runs the full live snapshot (scripts/page_snapshot.py), saves it to
 out/page_snapshot.json and prints ONE compact JSON object to stdout:

@@ -9,7 +9,7 @@ registered. Instead every permutation is resolved through Cloudflare DoH (JSON),
 NXDOMAIN is reliable. A candidate counts as registered when it has NS records (or, for
 the dot-insertion "subdomain" fuzzer, an A record).
 
-Dot-insertion permutations such as stefan.rosenlund.dk are hosts under a different
+Dot-insertion permutations such as acme.studio.example are hosts under a different
 registrable domain; they are reported separately and not counted as lookalikes.
 """
 

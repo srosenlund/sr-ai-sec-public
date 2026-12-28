@@ -3,7 +3,7 @@
 Runs maigret as a subprocess for the watchlist username (default "alexmorgan") against
 the top N sites, without recursion or page extraction, and keeps only the sites where
 the username is claimed. Results are cached for 12 hours because the scan takes ~10 s.
-"Claimed" means a profile URL exists for that username; it does not prove Stefan owns it.
+"Claimed" means a profile URL exists for that username; it does not prove the watchlist owner controls it.
 """
 
 from __future__ import annotations
