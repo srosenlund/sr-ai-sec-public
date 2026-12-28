@@ -81,9 +81,9 @@ DIRECT_HOST_KINDS = frozenset({
     "exposed_sensitive_file", "verified_sourcemap", "supabase_anon_openapi",
     "mixed_content", "tls_weak", "cors_misconfig", "insecure_cookie",
     "exposed_dev_environment", "dangling_resource_takeover", "client_js_secret",
-    "debug_or_sourcemap_exposed",
+    "debug_or_sourcemap_exposed", "dk_dns_regression",
 })
-BRAND_KINDS = frozenset({"lookalike_registered", "phishing_hit", "ransomware_hit"})
+BRAND_KINDS = frozenset({"lookalike_registered", "phishing_hit", "ransomware_hit", "nordic_incident_hit"})
 GITHUB_KINDS = frozenset({
     "github_secret_leak", "github_unpinned_actions",
     "github_secret_scanning_off", "github_branch_protection_off",
@@ -578,6 +578,11 @@ def enrich_finding_context(
             mean_en = f"A validated sensitive file or configuration path responds HTTP 200 directly on {host_txt}{plat_en}."
             nxt_da = f"Blokér stien øjeblikkeligt på {host_txt} og rotér evt. eksponerede hemmeligheder."
             nxt_en = f"Block the path immediately on {host_txt} and rotate any exposed secrets."
+        elif kind == "dk_dns_regression":
+            mean_da = f"Historisk .dk zone-scan (tredjepart: dhd.dk) viser en sikkerhedsregression i DNS/mail-opsætningen for {host_txt}."
+            mean_en = f"Historical .dk zone scan (third-party: dhd.dk) detected a DNS/mail security regression on {host_txt}."
+            nxt_da = f"Verificér ændringen direkte mod DNS (dig) og gendan DNSSEC/DMARC/MX/NS hvis uventet."
+            nxt_en = f"Verify the change directly via DNS (dig) and restore DNSSEC/DMARC/MX/NS if unexpected."
         else:
             mean_da = f"Direkte observation på dit eget aktiv {host_txt}{plat_da} under {owner}."
             mean_en = f"Direct observation on your own asset {host_txt}{plat_en} under {owner}."
@@ -600,6 +605,20 @@ def enrich_finding_context(
 
     # 3. Lookalike & external brand findings
     if kind in BRAND_KINDS:
+        if kind == "nordic_incident_hit":
+            return ({
+                "exposure_status": "brand_external",
+                "where_da": f"Offentlig nordisk hændelsesrapport (FM CyberSecurity, CC BY 4.0) matcher watchlist under {owner}.",
+                "where_en": f"Public Nordic incident dataset (FM CyberSecurity, CC BY 4.0) matches watchlist under {owner}.",
+                "what_it_means_da": "Et offentligt omtalt nordisk cyberangreb/datalæk nævner dit selskabsnavn eller domæne — kan være direkte eller navnesammenfald.",
+                "what_it_means_en": "A publicly reported Nordic cyber incident mentions your company name or domain — could be direct or a name collision.",
+                "next_step_da": "Åbn kildelinket og bekræft om hændelsen faktisk vedrører dit selskab.",
+                "next_step_en": "Open the cited source link and confirm whether the incident actually involves your company.",
+                "matched_live_hosts": [],
+                "matched_repos": [],
+                "hosting": "",
+                "owner_label": owner,
+            }, False)
         has_mx = "aktiv mx" in title.lower() or "aktiv mx" in detail.lower()
         return ({
             "exposure_status": "brand_external",

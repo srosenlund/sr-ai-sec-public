@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
 from srsec import (  # noqa: E402
     advisories, breaches, correlate as correlate_mod, deep_scan, dnstwist_lookalikes, env_loader, github_posture, hibp, hudsonrock,
-    identity_intel, infected_machines, mail_audit, osint_footprint, pocindex_kev, ransomware, reputation, sbom_audit,
+    identity_intel, infected_machines, mail_audit, nordic_dk_intel, osint_footprint, pocindex_kev, ransomware, reputation, sbom_audit,
     shadowserver, smb_scorecard, ssvc, suppressions as suppressions_mod, surface_deep, surface_monitor,
     telegram_preview, universe_context, xon_domain,
 )
@@ -191,7 +191,7 @@ def render_markdown(digest: dict) -> str:
     if adv is not None:
         c = adv.get("counts") or {}
         out += [
-            "### DK/EU-advisories (SAMSIK, DKCERT, CERT-EU)",
+            "### DK/Nordic/EU-advisories (SAMSIK, DKCERT, CERT-EU, NSM Norway, CERT-SE, NCSC-FI)",
             "",
             f"Status: {adv.get('status', '-')} · {c.get('total', 0)} poster · "
             f"{c.get('recent', 0)} seneste {adv.get('window_days', 30)} dage · "
@@ -201,12 +201,39 @@ def render_markdown(digest: dict) -> str:
         if adv.get("stack_matches"):
             out += ["| Kilde | Dato | Stack | CVE | Titel |", "|---|---|---|---|---|"]
             for i in adv["stack_matches"][:10]:
+                also = i.get("also_reported_by") or []
+                src_label = f"{i.get('source')} (+{', '.join(also)})" if also else str(i.get("source") or "")
                 out.append(
-                    f"| {_esc(i.get('source'))} | {_esc(i.get('published'))} | "
+                    f"| {_esc(src_label)} | {_esc(i.get('published'))} | "
                     f"{', '.join(i.get('stack') or [])} | {', '.join(i.get('cves') or []) or '-'} | "
                     f"[{_esc(i.get('title'))[:80]}]({i.get('link')}) |"
                 )
             out.append("")
+
+    ndi = x.get("nordic_dk_intel") if x is not None else None
+    if ndi is not None:
+        fm = ndi.get("fm_incidents") or {}
+        fmc = fm.get("counts_by_country") or {}
+        dhd = ndi.get("dhd_dk") or {}
+        cvr = ndi.get("cvr") or {}
+        out += [
+            "### Nordisk & dansk OSINT (BLOO/CVR, dhd.dk, FM CyberSecurity CC BY 4.0)",
+            "",
+            f"Status: {ndi.get('status', '-')} · "
+            f"FM Incidents ({fm.get('window_days', 30)}d): DK {fmc.get('DK', 0)}, NO {fmc.get('NO', 0)}, SE {fmc.get('SE', 0)} "
+            f"(watchlist-hits: {len(fm.get('watchlist_hits') or [])}) · "
+            f"dhd.dk domæner: {len(dhd.get('domains') or [])} (regressioner: {dhd.get('regressions_count', 0)}) · "
+            f"CVR-opslag: {len(cvr.get('lookups') or [])}",
+            "",
+        ]
+        if fm.get("recent"):
+            out += ["| Dato | Land | Hændelse |", "|---|---|---|"]
+            for row in fm["recent"][:6]:
+                title_txt = _esc(row.get("title"))[:80]
+                src_u = row.get("source_url") or ""
+                link_cell = f"[{title_txt}]({src_u})" if src_u else title_txt
+                out.append(f"| {_esc(row.get('date'))} | {', '.join(row.get('countries') or []) or '-'} | {link_cell} |")
+            out += ["", f"_Kilde: {_esc(fm.get('attribution') or 'FM CyberSecurity (CC BY 4.0)')}_", ""]
 
     tgp = x.get("telegram_preview") if x is not None else None
     if tgp is not None:
@@ -439,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--watchlist", default="config/watchlist.yaml")
     ap.add_argument("--format", choices=["markdown", "json"], default="markdown")
     ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--skip", action="append", default=[], choices=["pocindex", "ransomware", "breaches", "surface", "extensions", "dnstwist", "mail_audit", "ssvc", "footprint", "hibp", "hudsonrock", "xon_domain", "advisories", "telegram_preview", "surface_deep", "deep_scan", "github_posture", "shadowserver", "identity_intel", "infected_machines", "sbom_audit", "smb_scorecard"])
+    ap.add_argument("--skip", action="append", default=[], choices=["pocindex", "ransomware", "breaches", "surface", "extensions", "dnstwist", "mail_audit", "ssvc", "footprint", "hibp", "hudsonrock", "xon_domain", "advisories", "nordic_dk_intel", "telegram_preview", "surface_deep", "deep_scan", "github_posture", "shadowserver", "identity_intel", "infected_machines", "sbom_audit", "smb_scorecard"])
     ap.add_argument("--history-dir", default=str(Path(__file__).resolve().parents[2] / "out"), help="directory for findings_history.json, daily_trends.json and telegram_preview_state.json")
     ap.add_argument("--suppressions", default=str(Path(__file__).resolve().parents[2] / "config" / "suppressions.yaml"), help="YAML file with versioned false-positive / baseline suppression rules")
     ap.add_argument("--out", help="write digest to this file instead of stdout")
@@ -471,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         "hudsonrock": lambda: hudsonrock.collect(wl.domains, wl.emails),
         "xon_domain": lambda: xon_domain.collect(wl.domains),
         "advisories": lambda: advisories.collect(wl),
+        "nordic_dk_intel": lambda: nordic_dk_intel.collect(wl, days=30),
         "telegram_preview": lambda: telegram_preview.collect(wl, state_path=hist_dir / "telegram_preview_state.json"),
         "github_posture": github_posture.collect,
         "identity_intel": lambda: identity_intel.collect(wl),
@@ -488,7 +516,7 @@ def main(argv: list[str] | None = None) -> int:
         if name in results:
             digest[name] = results[name]
 
-    ext_names = ("dnstwist", "mail_audit", "ssvc", "footprint", "hibp", "hudsonrock", "xon_domain", "advisories", "telegram_preview", "github_posture", "identity_intel")
+    ext_names = ("dnstwist", "mail_audit", "ssvc", "footprint", "hibp", "hudsonrock", "xon_domain", "advisories", "nordic_dk_intel", "telegram_preview", "github_posture", "identity_intel")
     if "extensions" not in args.skip and (any(n in results for n in ext_names) or "surface_deep" not in args.skip or "shadowserver" not in args.skip):
         ext = {n: results[n] for n in ext_names if n in results}
         surface = results.get("surface") or {}

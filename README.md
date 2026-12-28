@@ -18,8 +18,8 @@ This open-source blueprint gives you a **CrowdStrike-inspired local console (`12
 | Pillar | What you see |
 |---|---|
 | **Your Person** | Breach exposure (XposedOrNot, HIBP catalog), infostealer exposure (Hudson Rock Cavalier), username footprint (`maigret`), public GitHub commit email leaks, Gravatar & OpenPGP presence |
-| **Your Companies** | Ransomware leak sites (`ransomware.live`), public GitHub secret scanning & CI pinning, exact lockfile **SBOM / dependency CVEs (`OSV.dev`)**, Entra ID / DNS TXT SaaS footprint, and a **12-control CIS IG1 / NIS2 Art. 21 / Cyber Insurance Scorecard** (printable 1-page PDF) |
-| **Your Domains & Network** | Multi-source subdomain discovery (`crt.sh`, HackerTarget, DoH wordlist), deep web/JS/API/sourcemap crawling, DMARC/SPF/DKIM/MTA-STS/TLS/HSTS/CSP/CORS checks, `dnstwist` lookalikes, **Infected Machines darkweb bridge** (Hudson Rock IP + Feodo C2 + Spamhaus DROP + Emerging Threats + CINS Army + Shadowserver + Telegram `t.me/s/` previews), and read-only local macOS posture & outbound socket C2 checks |
+| **Your Companies** | Ransomware leak sites (`ransomware.live`), public GitHub secret scanning & CI pinning, exact lockfile **SBOM / dependency CVEs (`OSV.dev`)**, Entra ID / DNS TXT SaaS footprint, **Danish CVR enrichment (`BLOO / Erhvervsstyrelsen`)**, and a **12-control CIS IG1 / NIS2 Art. 21 / Cyber Insurance Scorecard** (printable 1-page PDF) + official Danish SMB / NIS 2 / DORA resources |
+| **Your Domains & Network** | Multi-source subdomain discovery (`crt.sh`, HackerTarget, DoH wordlist), deep web/JS/API/sourcemap crawling, DMARC/SPF/DKIM/MTA-STS/TLS/HSTS/CSP/CORS checks, **`.dk` DNS/mail history (`dhd.dk`)**, `dnstwist` lookalikes, **6 Nordic/EU CERT RSS feeds** (`SAMSIK`, `DKCERT`, `CERT-EU`, `NSM Norway`, `CERT-SE`, `NCSC-FI`), **FM CyberSecurity Scandinavia incidents CSV (CC BY 4.0)**, **Infected Machines darkweb bridge** (Hudson Rock IP + Feodo C2 + Spamhaus DROP + Emerging Threats + CINS Army + Shadowserver + Telegram `t.me/s/` previews), and read-only local macOS posture & outbound socket C2 checks |
 
 ---
 

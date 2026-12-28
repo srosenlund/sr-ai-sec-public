@@ -183,7 +183,7 @@ uv run python scripts/serve_ui.py`,
           { t: "Infected Machines", p: "Darkweb-broen: Hudson Rock IP/domæne/mail, Feodo/DROP/ET/CINS C2-hits og lokal macOS-posture." },
           { t: "Domains & Surface", p: "Multi-kilde subdomæner, header-matrix (HSTS/CSP/XFO/XCTO/RP), DKIM/TLS/CORS og dyb JS/API-crawl." },
           { t: "Lookalikes & Reputation", p: "dnstwist typosquats (med aktiv MX-markering), ipsum IP-reputation og Phishing.Database-tjek." },
-          { t: "Threats & GitHub", p: "CISA KEV, pocindex PoCs, EPSS, SSVC, SAMSIK/DKCERT/CERT-EU, ransomware og GitHub posture." },
+          { t: "Threats & GitHub", p: "CISA KEV, pocindex PoCs, EPSS, SSVC, 6 nordiske/EU-CERT'er, FM CyberSecurity, ransomware og GitHub posture." },
           { t: "Identity & Breaches", p: "XposedOrNot, HIBP katalog, Entra ID tenant-kortlægning, DNS TXT SaaS og maigret-footprint." },
           { t: "SMB Scorecard", p: "12 CIS IG1 / NIS2 / Cyberforsikring-kontroller, 1-sides printbar PDF og OSV.dev SBOM CVE-tabel." },
         ],
@@ -373,7 +373,7 @@ uv run python scripts/serve_ui.py`,
           { t: "Infected Machines", p: "Darkweb bridge: Hudson Rock IP/domain/email, Feodo/DROP/ET/CINS C2 hits, and local macOS posture." },
           { t: "Domains & Surface", p: "Multi-source subdomains, single-line header matrix (HSTS/CSP/XFO/XCTO/RP), DKIM/TLS/CORS & JS crawl." },
           { t: "Lookalikes & Reputation", p: "dnstwist typosquats (MX-flagged), ipsum IP reputation, and Phishing.Database checks." },
-          { t: "Threats & GitHub", p: "CISA KEV, pocindex PoCs, EPSS, SSVC, SAMSIK/DKCERT/CERT-EU, ransomware, and GitHub posture." },
+          { t: "Threats & GitHub", p: "CISA KEV, pocindex PoCs, EPSS, SSVC, 6 Nordic/EU CERTs, FM CyberSecurity, ransomware, and GitHub posture." },
           { t: "Identity & Breaches", p: "XposedOrNot, HIBP catalog, Entra ID tenant discovery, DNS TXT SaaS, and maigret footprint." },
           { t: "SMB Scorecard", p: "12 CIS IG1 / NIS2 / Cyber Insurance controls, 1-page printable PDF & OSV.dev SBOM CVE table." },
         ],
@@ -390,6 +390,12 @@ uv run python scripts/serve_ui.py`,
     { name: "FIRST EPSS", url: "https://www.first.org/epss/", cat: "threats", key: false, da: "Sandsynlighed for udnyttelse de næste 30 dage", en: "30-day exploitation probability scoring" },
     { name: "kev-ssvc-decisions", url: "https://github.com/jvcr/kev-ssvc-decisions", cat: "threats", key: false, da: "SSVC-beslutningstræ (Act / Attend / Track)", en: "SSVC prioritization decisions (Act / Attend / Track)" },
     { name: "SAMSIK / DKCERT / CERT-EU", url: "https://cert.europa.eu/publications/security-advisories/", cat: "threats", key: false, da: "Danske & europæiske advisories matchet mod din stack", en: "Danish & EU security advisories matched to your stack" },
+    { name: "NSM Norway", url: "https://nsm.no/rss/sarbarhetsvarsler-fra-nsm", cat: "threats", key: false, da: "Norske sårbarhedsvarsler (RSS) deduplikeret på CVE", en: "Norwegian vulnerability advisories (RSS) deduplicated by CVE" },
+    { name: "CERT-SE", url: "https://www.cert.se/feed/rss.xml", cat: "threats", key: false, da: "Svenske sikkerhedsvarsler (RSS) matchet mod din stack", en: "Swedish security advisories (RSS) matched to your stack" },
+    { name: "NCSC-FI", url: "https://www.kyberturvallisuuskeskus.fi/feed/rss/en", cat: "threats", key: false, da: "Finske cyber-advisories på engelsk (RSS)", en: "Finnish cyber advisories in English (RSS)" },
+    { name: "FM CyberSecurity Scandinavia CSV", url: "https://fmcybersecurity.com/data/attacks/scandinavia-en.csv", cat: "threats", key: false, da: "DK/NO/SE cyberhændelser (CC BY 4.0) matchet mod watchlist", en: "DK/NO/SE cyber incidents (CC BY 4.0) matched to watchlist" },
+    { name: "BLOO CVR API", url: "https://bloo.dk/", cat: "surface", key: false, da: "Offentlig dansk CVR-berigelse (tredjepartsspejl af Erhvervsstyrelsen)", en: "Public Danish CVR enrichment (third-party registry mirror)" },
+    { name: "dhd.dk .dk DNS History", url: "https://www.dhd.dk/", cat: "surface", key: false, da: "Historiske .dk DNS/mail-scans & regressionsdetektion (tredjepart)", en: "Historical .dk DNS/mail scans & regression detection (third-party)" },
     { name: "ransomware.live", url: "https://www.ransomware.live/", cat: "darkweb", key: false, da: "Offentlige ransomware leak sites matchet mod selskabsnavne", en: "Ransomware leak sites matched against company names" },
     { name: "Hudson Rock Cavalier", url: "https://www.hudsonrock.com/free-tools", cat: "darkweb", key: false, da: "Infostealer-eksponering for domæner, mails og netværks-IP'er", en: "Infostealer exposure for domains, emails & network IPs" },
     { name: "XposedOrNot", url: "https://xposedornot.com/", cat: "darkweb", key: true, da: "E-mail- & domæne-datalæk (nøgle kun til verificerede domæner)", en: "Email & domain breach exposure (key only for verified domains)" },
@@ -544,14 +550,7 @@ uv run python scripts/serve_ui.py`,
   document.querySelectorAll("[data-setup-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       setupTab = btn.getAttribute("data-setup-tab") || "claude";
-      const onboardEl = document.getElementById("onboard-grid");
-    if (onboardEl && tr.onboard && tr.onboard.cards) {
-      onboardEl.innerHTML = tr.onboard.cards
-        .map((c) => `<div class="onboard-card"><span class="pill pill-cyan">${esc(c.badge)}</span><h4>${esc(c.name)}</h4><p>${esc(c.desc)}</p><code style="font-size:11px;color:var(--muted)">${esc(c.env)}</code><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600">${esc(c.cta)}</a></div>`)
-        .join("");
-    }
-
-    renderSetupPanel();
+      renderSetupPanel();
     });
   });
 

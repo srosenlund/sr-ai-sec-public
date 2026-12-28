@@ -408,7 +408,24 @@
         colVendor: "Leverandør / produkt",
         colPoc: "PoC",
         colRansom: "Ransomware",
-        advisories: "DK/EU-advisories (SAMSIK, DKCERT, CERT-EU)",
+        advisories: "DK/Nordiske/EU-advisories (SAMSIK, DKCERT, CERT-EU, NSM, CERT-SE, NCSC-FI)",
+        fmTitle: "Nordiske & danske cyberhændelser (FM CyberSecurity · CC BY 4.0)",
+        fmSub: "Skandinaviske hændelser matchet mod din watchlist",
+        fmColDate: "Dato",
+        fmColCountry: "Land",
+        fmColEvent: "Hændelse",
+        dhdTitle: ".dk DNS- & mail-historik (dhd.dk · tredjeparts-scan)",
+        dhdSub: "Historiske zone-scans og sikkerhedsregressioner for .dk-domæner",
+        dhdColScanned: "Senest scannet",
+        dhdColHistory: "Scans i historik",
+        dhdColRegs: "Regressioner",
+        cvrTitle: "Dansk CVR-berigelse (BLOO / Erhvervsstyrelsen)",
+        cvrSub: "Offentlige registerdata (tredjepartsspejl, op til 1 dags forsinkelse — navnesøgning beviser ikke domæneejerskab)",
+        cvrColEntity: "Entitet",
+        cvrColCvr: "CVR",
+        cvrColStatus: "Status / form",
+        cvrColMatch: "Match",
+        dkResTitle: "Officielle danske SMV-, NIS 2- & DORA-ressourcer",
         stackMatches: "stack-matches",
         recentItems: "seneste",
         githubTitle: "GitHub offentlige repos & supply-chain (#4)",
@@ -904,7 +921,24 @@
         colVendor: "Vendor / product",
         colPoc: "PoC",
         colRansom: "Ransomware",
-        advisories: "DK/EU advisories (SAMSIK, DKCERT, CERT-EU)",
+        advisories: "DK/Nordic/EU advisories (SAMSIK, DKCERT, CERT-EU, NSM, CERT-SE, NCSC-FI)",
+        fmTitle: "Nordic & Danish cyber incidents (FM CyberSecurity · CC BY 4.0)",
+        fmSub: "Scandinavian incidents matched against your watchlist",
+        fmColDate: "Date",
+        fmColCountry: "Country",
+        fmColEvent: "Incident",
+        dhdTitle: ".dk DNS & mail history (dhd.dk · third-party scan)",
+        dhdSub: "Historical zone scans and security regressions for .dk domains",
+        dhdColScanned: "Last scanned",
+        dhdColHistory: "Scans in history",
+        dhdColRegs: "Regressions",
+        cvrTitle: "Danish CVR enrichment (BLOO / Erhvervsstyrelsen)",
+        cvrSub: "Public registry fields only (third-party mirror, up to 1 day lag — name match does not prove domain ownership)",
+        cvrColEntity: "Entity",
+        cvrColCvr: "CVR",
+        cvrColStatus: "Status / form",
+        cvrColMatch: "Match",
+        dkResTitle: "Official Danish SMB, NIS 2 & DORA resources",
         stackMatches: "stack matches",
         recentItems: "recent",
         githubTitle: "GitHub public repos & supply-chain (#4)",
@@ -2496,6 +2530,43 @@
 
       ${renderDeepScanPanel()}
 
+      ${(() => {
+        const dhd = ((ext.nordic_dk_intel || {}).dhd_dk) || {};
+        const dhdRows = dhd.domains || [];
+        if (!dhdRows.length) return "";
+        return `
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">${esc(tr.threats.dhdTitle)}</h2>
+          <span class="section-sub">${esc(tr.threats.dhdSub)}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>${esc(tr.surface.colDomain)}</th>
+                <th>${esc(tr.threats.dhdColScanned)}</th>
+                <th>${esc(tr.threats.dhdColHistory)}</th>
+                <th>DNSSEC / DMARC / MTA-STS</th>
+                <th>${esc(tr.threats.dhdColRegs)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dhdRows.map((dr) => `
+                <tr>
+                  <td class="mono"><strong>${esc(dr.domain)}</strong></td>
+                  <td class="mono">${esc(dr.scanned_at || "—")}</td>
+                  <td class="num">${fmtNum(dr.history_scans_count || 0)}</td>
+                  <td class="mono">${esc(dr.dnssec || "—")} / ${esc(dr.dmarc || "—")} / ${esc(dr.mta_sts || "—")}</td>
+                  <td>${(dr.regressions || []).length ? (dr.regressions || []).map((rg) => `<span class="pill pill-bad">${esc(rg)}</span>`).join(" ") : `<span class="pill pill-ok">OK</span>`}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+      })()}
+
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">${esc(tr.surface.deepTitle)}</h2>
@@ -2707,7 +2778,7 @@
               <tbody>
                 ${advRows.slice(0, 12).map((i) => `
                   <tr>
-                    <td><span class="pill ${(i.stack || []).length ? "pill-bad" : "pill-unknown"}">${esc(i.source || "")}</span></td>
+                    <td><span class="pill ${(i.stack || []).length ? "pill-bad" : "pill-unknown"}">${esc(i.source || "")}${(i.also_reported_by || []).length ? ` +${esc(i.also_reported_by.join(", "))}` : ""}</span></td>
                     <td class="mono">${esc(i.published || "")}</td>
                     <td>${(i.stack || []).map((s) => `<span class="pill pill-primary">${esc(s)}</span>`).join(" ") || "—"}</td>
                     <td>${safeUrl(i.link) ? `<a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener noreferrer">${esc(i.title || i.link)}</a>` : esc(i.title || "")}</td>
@@ -2718,6 +2789,35 @@
           </div>
         </section>
       </div>
+
+      ${(() => {
+        const fm = ((ext.nordic_dk_intel || {}).fm_incidents) || {};
+        const fmRows = fm.recent || [];
+        const fmCounts = fm.counts_by_country || {};
+        const fmHits = fm.watchlist_hits || [];
+        if (!fm.status || fm.status === "skipped") return "";
+        return `
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">${esc(tr.threats.fmTitle)}</h2>
+          <span class="section-sub">DK: ${fmtNum(fmCounts.DK || 0)} · NO: ${fmtNum(fmCounts.NO || 0)} · SE: ${fmtNum(fmCounts.SE || 0)} · ${esc(tr.threats.wlHits)}: ${fmtNum(fmHits.length)}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${esc(tr.threats.fmColDate)}</th><th>${esc(tr.threats.fmColCountry)}</th><th>${esc(tr.threats.fmColEvent)}</th></tr></thead>
+            <tbody>
+              ${fmRows.slice(0, 8).map((row) => `
+                <tr>
+                  <td class="mono">${esc(row.date || "")}</td>
+                  <td><span class="pill ${(row.countries || []).includes("DK") ? "pill-warn" : "pill-unknown"}">${esc((row.countries || []).join(", ") || "—")}</span></td>
+                  <td>${safeUrl(row.source_url) ? `<a href="${esc(safeUrl(row.source_url))}" target="_blank" rel="noopener noreferrer">${esc(row.title || "")}</a>` : esc(row.title || "")}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="3" class="section-sub">${esc(tr.surface.noneFound)}</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+      })()}
 
       <section class="section">
         <div class="section-header">
@@ -3077,6 +3177,39 @@
         </section>
       </div>
 
+      ${(() => {
+        const cvr = ((ext.nordic_dk_intel || {}).cvr) || {};
+        const lookups = cvr.lookups || [];
+        if (!lookups.length) return "";
+        return `
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">${esc(tr.threats.cvrTitle)}</h2>
+          <span class="section-sub">${esc(tr.threats.cvrSub)}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${esc(tr.threats.cvrColEntity)}</th><th>${esc(tr.threats.cvrColCvr)}</th><th>${esc(tr.threats.cvrColStatus)}</th><th>${esc(tr.threats.cvrColMatch)}</th></tr></thead>
+            <tbody>
+              ${lookups.map((lk) => {
+                const c0 = (lk.candidates || [])[0] || {};
+                const cvrNum = lk.cvr || c0.cvr || "—";
+                const official = lk.official_name || c0.official_name || "";
+                const stTxt = [lk.company_status || c0.company_status, lk.legal_form || c0.legal_form].filter(Boolean).join(" · ") || "—";
+                return `
+                <tr>
+                  <td><strong>${esc(lk.label || lk.entity_id)}</strong>${official ? ` <span class="section-sub">→ ${esc(official)}</span>` : ""}</td>
+                  <td class="mono">${esc(cvrNum)}</td>
+                  <td>${esc(stTxt)}</td>
+                  <td><span class="pill ${lk.match_confidence === "exact_cvr" ? "pill-ok" : "pill-warn"}">${esc(lk.match_confidence || lk.status || "—")}</span></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+      })()}
+
       <section class="section">
         <div class="section-header">
           <h2 class="section-title">${esc(tr.identity.maigretTitle)}</h2>
@@ -3370,6 +3503,19 @@
           </table>
         </div>
       </section>
+      ${(() => {
+        const resList = ((ext.nordic_dk_intel || {}).resources) || [];
+        if (!resList.length) return "";
+        return `
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">${esc(tr.threats.dkResTitle)}</h2>
+        </div>
+        <div class="tag-row" style="flex-wrap:wrap;gap:8px">
+          ${resList.map((r) => safeUrl(r.url) ? `<a class="btn btn-sm" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(isDa ? r.title_da : r.title_en)} ↗</a>` : "").join("")}
+        </div>
+      </section>`;
+      })()}
     `;
   }
 
