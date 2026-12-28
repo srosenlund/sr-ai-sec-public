@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="da" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sr-ai-sec-public — Local AI Security &amp; Attack Surface Console</title>
+  <meta name="description" content="Open-source local security & attack surface console for founders and SMBs. Set up in 5 minutes with Claude or ChatGPT using free threat intel feeds.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/>
+            <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+          </svg>
+        </span>
+        <span class="brand-name">sr-ai-sec-public</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#setup" data-i18n="nav.setup">Kom i gang</a>
+        <a href="#pillars" data-i18n="nav.pillars">3 søjler</a>
+        <a href="#darkweb" data-i18n="nav.darkweb">Darkweb &amp; C2</a>
+        <a href="#sources" data-i18n="nav.sources">Kilder</a>
+        <a href="#console" data-i18n="nav.console">Konsollen</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="da" class="lang-btn active">DA</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/srosenlund/sr-ai-sec-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow" data-i18n="hero.eyebrow">Open-source blueprint · 100 % lokal · MIT</div>
+        <h1 data-i18n="hero.title">Dit eget lokale AI-sikkerhedsoverblik på 5 minutter</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Infostealers, SaaS-datalæk, phishing-lookalikes og AI-accelererede sårbarheder eksploderer — men de fleste founders og SMV'er mangler et samlet overblik. Dette open-source repo lader dig køre en lokal sikkerhedskonsol på din egen maskine med hjælp fra Claude eller ChatGPT.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#setup" data-i18n="hero.ctaPrimary">Tag det i brug med Claude / ChatGPT</a>
+          <a class="btn btn-ghost" href="https://github.com/srosenlund/sr-ai-sec-public" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaSecondary">Se koden på GitHub</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-val">20+</div>
+            <div class="stat-lbl" data-i18n="hero.statSources">Gratis trusselskilder &amp; open-source repos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">8</div>
+            <div class="stat-lbl" data-i18n="hero.statViews">Falcon-inspirerede SOC-visninger</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">12</div>
+            <div class="stat-lbl" data-i18n="hero.statControls">CIS IG1 · NIS2 · Cyberforsikring kontroller</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">0</div>
+            <div class="stat-lbl" data-i18n="hero.statCreds">Stjålne kodeord gemt eller sendt til skyen</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why now -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="why.title">Hvorfor det her betyder noget lige nu</h2>
+          <p data-i18n="why.sub">Trusselsbilledet for mindre selskaber og founders har ændret sig fundamentalt det seneste år.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card accent-crit">
+            <h3 data-i18n="why.c1t">AI gør angreb billigere og hurtigere</h3>
+            <p data-i18n="why.c1p">Fra nye CVE'er til offentlige PoCs og automatiserede agent-frameworks går der nu timer frem for uger — og alle offentlige domæner bliver scannet konstant.</p>
+          </article>
+          <article class="card accent-warn">
+            <h3 data-i18n="why.c2t">Infostealers rammer rigtige medarbejder-PC'er</h3>
+            <p data-i18n="why.c2p">Én inficeret bærbar lækker browser-cookies, SaaS-logins og VPN-sessioner direkte til darkweb og Telegram-kanaler — ofte uden at antivirus fanger det i tide.</p>
+          </article>
+          <article class="card accent-cyan">
+            <h3 data-i18n="why.c3t">SMV'er drukner i blinde vinkler &amp; støj</h3>
+            <p data-i18n="why.c3p">Glemte subdomæner, åbne sourcemaps, svag DMARC, gamle npm/PyPI-pakker og usynlige lookalike-domæner er langt oftere indgangsvejen end avancerede zero-days.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup with Claude / ChatGPT / CLI -->
+    <section id="setup" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="setup.title">Tag repoet i brug med Claude, ChatGPT eller CLI</h2>
+          <p data-i18n="setup.sub">Kopiér prompten nedenfor. Din AI-assistent guider dig gennem navn, selskaber og domæner, opretter din lokale watchlist og starter konsollen på 127.0.0.1.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-setup-tab="claude" role="tab">Claude Code / Desktop</button>
+          <button type="button" class="tab-btn" data-setup-tab="chatgpt" role="tab">ChatGPT / Codex</button>
+          <button type="button" class="tab-btn" data-setup-tab="cli" role="tab">CLI (3 kommandoer)</button>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="prompt-head">
+            <span class="prompt-label" id="setup-panel-title">Claude Code / Desktop</span>
+            <button type="button" class="btn btn-sm btn-copy" id="btn-copy-prompt" data-i18n="setup.copy">Kopiér prompt</button>
+          </div>
+          <pre class="prompt-code"><code id="setup-prompt-code"></code></pre>
+          <p class="prompt-note" id="setup-panel-note"></p>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h4 data-i18n="setup.s1t">Klon &amp; opret lokal watchlist</h4>
+              <p data-i18n="setup.s1p">config/watchlist.yaml er gitignored, så dine egne domæner og e-mails aldrig pushes til GitHub.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h4 data-i18n="setup.s2t">Start konsollen lokalt</h4>
+              <p data-i18n="setup.s2p">Kører på http://127.0.0.1:8787/ med indbygget 6-timers autonom opdatering og ingen cloud-lagring.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h4 data-i18n="setup.s3t">Triage med konkret kontekst</h4>
+              <p data-i18n="setup.s3p">Hvert fund forklarer præcis hvor i dit univers det rammer — og skiller ægte eksponering fra støj.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pillars -->
+    <section id="pillars" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pillars.title">Indblik i dine 3 søjler</h2>
+          <p data-i18n="pillars.sub">Én samlet entitetsgraf kobler din person, dine selskaber og dine domæner/netværk sammen.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="pill pill-cyan" data-i18n="pillars.p1badge">Søjle 1</div>
+            <h3 data-i18n="pillars.p1t">Din person</h3>
+            <ul class="clean-list" id="pillar-person-list"></ul>
+          </article>
+          <article class="card">
+            <div class="pill pill-crit" data-i18n="pillars.p2badge">Søjle 2</div>
+            <h3 data-i18n="pillars.p2t">Dine selskaber</h3>
+            <ul class="clean-list" id="pillar-company-list"></ul>
+          </article>
+          <article class="card">
+            <div class="pill pill-ok" data-i18n="pillars.p3badge">Søjle 3</div>
+            <h3 data-i18n="pillars.p3t">Dine domæner &amp; netværk</h3>
+            <ul class="clean-list" id="pillar-domain-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Darkweb & Infected Machines Bridge -->
+    <section id="darkweb" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="darkweb.title">Darkweb-broen til "Infected Machines"</h2>
+          <p data-i18n="darkweb.sub">Se om medarbejder-PC'er, e-mails eller jeres kontor-/hjemme-IP er ramt af infostealers eller snakker med kendte botnet-C2-servere — uden tunge agenter.</p>
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-node">
+            <span class="pipe-tag">Darkweb &amp; Stealers</span>
+            <h4 data-i18n="darkweb.n1t">Infostealer-eksponering</h4>
+            <p data-i18n="darkweb.n1p">Hudson Rock Cavalier (domæne + mail + netværks-IP), Telegram t.me/s/ previews &amp; valgfri HIBP Stealer Logs.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <div class="pipe-node">
+            <span class="pipe-tag">C2 &amp; Sinkholes</span>
+            <h4 data-i18n="darkweb.n2t">Botnet &amp; netværks-IP'er</h4>
+            <p data-i18n="darkweb.n2p">abuse.ch Feodo Tracker, Spamhaus DROP, Emerging Threats, CINS Army og valgfri Shadowserver daglige rapporter.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <div class="pipe-node">
+            <span class="pipe-tag">Local Endpoint</span>
+            <h4 data-i18n="darkweb.n3t">Lokal maskine &amp; sockets</h4>
+            <p data-i18n="darkweb.n3p">Read-only macOS-tjek af FileVault, Firewall, Gatekeeper, SIP, XProtect, LaunchAgents og aktive udgående C2-sockets.</p>
+          </div>
+        </div>
+
+        <div class="callout-ethics">
+          <strong data-i18n="darkweb.ethicsTitle">Streng dataminimering &amp; etik:</strong>
+          <span data-i18n="darkweb.ethicsBody">App'en henter og gemmer aldrig stjålne kodeord, cookies eller rå stealer-logs. Kun maskerede uddrag, tællinger, malware-familie, OS og dato bevares. Brug udelukkende konsollen på egne eller godkendte aktiver.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Open-Source Repos -->
+    <section id="sources" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sources.title">Kilder &amp; open-source repos</h2>
+          <p data-i18n="sources.sub">Alle moduler er bygget på verificerede offentlige feeds og open-source sikkerhedsværktøjer. Filtrér efter kategori eller søg.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-group" id="source-filters">
+            <button type="button" class="chip active" data-cat="all" data-i18n="sources.catAll">Alle</button>
+            <button type="button" class="chip" data-cat="threats" data-i18n="sources.catThreats">Trusler &amp; CVE'er</button>
+            <button type="button" class="chip" data-cat="surface" data-i18n="sources.catSurface">Overflade &amp; Mail</button>
+            <button type="button" class="chip" data-cat="darkweb" data-i18n="sources.catDarkweb">Darkweb &amp; Breaches</button>
+            <button type="button" class="chip" data-cat="supply" data-i18n="sources.catSupply">Supply Chain &amp; Endpoint</button>
+          </div>
+          <input type="search" id="source-search" class="search-input" placeholder="Søg i kilder…" data-i18n-placeholder="sources.searchPh">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="sources.colSource">Kilde / repo</th>
+                <th data-i18n="sources.colCategory">Kategori</th>
+                <th data-i18n="sources.colWhat">Hvad den opdager</th>
+                <th data-i18n="sources.colAccess">Adgang</th>
+              </tr>
+            </thead>
+            <tbody id="sources-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Console Walkthrough -->
+    <section id="console" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="console.title">Indflyvning i konsollens 8 visninger</h2>
+          <p data-i18n="console.sub">Et mørkt, skarpt SOC-layout bygget uden eksterne frameworks — med indbygget støjfilter og evidens-gatet MITRE ATT&amp;CK.</p>
+        </div>
+        <div class="grid-4" id="console-views-grid"></div>
+
+        <div class="grid-2" style="margin-top: 22px;">
+          <div class="card">
+            <h3 data-i18n="console.contextTitle">"Hvor i dit univers?" kontekstboks</h3>
+            <p data-i18n="console.contextBody">I stedet for blindt at råbe over en CVE på din watchlist, krydstjekker konsollen dine live hosts og lokale repos. Hvis 0 af dine live sider kører teknologien, nedjusteres fundet automatisk til lav prioritet.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="console.noiseTitle">Støjfilter &amp; evidens-gatet MITRE ATT&amp;CK</h3>
+            <p data-i18n="console.noiseBody">Parkerede lookalikes uden MX, info-statuslinjer og medium/lav pakke-støj får aldrig falske MITRE-tags. Med ét klik kan du undertrykke verificerede false positives med en automatisk review-dato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>sr-ai-sec-public</strong>
+        <span class="footer-sep">·</span>
+        <span data-i18n="footer.note">100 % lokal · MIT-licens · Kun defensive opslag på egne aktiver</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/srosenlund/sr-ai-sec-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/srosenlund/sr-ai-sec-public/blob/main/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a>
+        <a href="https://github.com/srosenlund/sr-ai-sec-public/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

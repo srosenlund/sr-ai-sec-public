@@ -1,0 +1,19 @@
+# TeleScope for sr-sec-app. Built locally from the pinned submodule.
+# Upstream publishes no image, so there is no upstream "image:" to pull.
+services:
+  telescope:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sr-sec-app/telescope:local
+    env_file:
+      - .env
+    volumes:
+      # TeleScope reads /app/config.json
+      - ./config/config.json:/app/config.json:ro
+      # session file (/data/telescope.session), SQLite audit db, logs
+      - ./data:/data
+      - ./data/logs:/app/logs
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

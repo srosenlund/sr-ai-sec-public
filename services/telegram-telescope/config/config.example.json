@@ -1,0 +1,21 @@
+{
+  "api_id": "YOUR_API_ID",
+  "api_hash": "YOUR_API_HASH",
+  "session_name": "srsec_telescope",
+  "mode": "monitor",
+  "alerts": [
+    {
+      "name": "Watchlist: Alex Morgan, email and domains",
+      "enabled": true,
+      "keywords": [
+        "alex morgan",
+        "alexmorgan",
+        "acme studio",
+        "acme labs",
+        "acme-studio.example",
+        "acme-labs.example",
+        "alex@acme-studio.example"
+      ]
+    }
+  ]
+}

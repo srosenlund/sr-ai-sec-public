@@ -1,0 +1,10 @@
+# Optional versioned baseline / false-positive suppression rules.
+# Copy to config/suppressions.yaml (or use the UI's local suppress button).
+rules: []
+# Example:
+# rules:
+#   - id: parked-lookalike-example
+#     kind: lookalike_registered
+#     match: "acme-parked.example"
+#     reason: "Verified parked domain with no MX or brand impersonation"
+#     review_after: "2027-06-01"

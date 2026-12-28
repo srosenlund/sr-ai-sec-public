@@ -1,0 +1,24 @@
+[project]
+name = "sr-ai-sec-public"
+version = "0.1.0"
+description = "Open-source local autonomous AI security & attack surface console for founders and SMBs (EASM, darkweb/infostealers, SBOM CVEs, CIS/NIS2 scorecard)"
+requires-python = ">=3.12"
+dependencies = [
+  "checkdmarc>=6.0.4",
+  "dnstwist>=20250130",
+  "maigret>=0.6.7",
+  "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["services/feeds", "services/telegram-telescope"]
+addopts = "-q"
+
+[tool.uv]
+package = false
