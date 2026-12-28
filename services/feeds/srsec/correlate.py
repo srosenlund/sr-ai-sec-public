@@ -41,6 +41,7 @@ MITRE_ATTACK_MAP: dict[str, str] = {
     "stack_poc_match": "T1190",
     "kev_ssvc_act": "T1190",
     "advisory_stack_match": "T1190",
+    "nordic_incident_hit": "T1589",
     "exposed_dev_environment": "T1190",
     "cors_misconfig": "T1190",
     "tls_weak": "T1190",
@@ -62,7 +63,7 @@ THREAT_KINDS: frozenset[str] = frozenset({
     "sbom_vulnerable_package",
     "artex_channel_hit", "email_breach", "domain_breach", "xon_domain_breach",
     "phone_exposure_check", "stack_poc_match", "kev_ssvc_act",
-    "advisory_stack_match", "shadowserver_finding",
+    "advisory_stack_match", "nordic_incident_hit", "shadowserver_finding",
 })
 
 
@@ -954,6 +955,13 @@ def correlate(
                 link = _s(item.get("link"))
                 stacks = [_s(s) for s in (item.get("stack") or []) if _s(s)]
                 cves = [_s(c) for c in (item.get("cves") or []) if _s(c)]
+                also = [_s(a) for a in (item.get("also_reported_by") or []) if _s(a)]
+                ev_lines = [
+                    f"Source: {src}" + (f" (also: {', '.join(also)})" if also else "") + f" · Published: {_s(item.get('published')) or '-'}",
+                    f"Matched stack: {', '.join(stacks) or '-'}",
+                    f"CVEs: {', '.join(cves) or '-'}",
+                    link,
+                ]
                 emit(
                     entity_id=adv_target,
                     kind="advisory_stack_match",
@@ -967,13 +975,79 @@ def correlate(
                         f"CVE: {', '.join(cves) or '-'} · dato: {_s(item.get('published')) or '-'}"
                     ),
                     pivot_from=f"{src} -> tech_stack:{','.join(stacks[:2])} -> {adv_target}",
+                    evidence=ev_lines,
+                )
+
+    # 8c2. Danish & Nordic zero-key intelligence (FM CyberSecurity CC BY 4.0 + dhd.dk DNS regressions)
+    ndi = ext.get("nordic_dk_intel") or {}
+    if isinstance(ndi, dict):
+        fm = ndi.get("fm_incidents") or {}
+        if isinstance(fm, dict):
+            fm_target = (graph.find_by_type("company")[0].id if graph.find_by_type("company") else (person_eid or ""))
+            for hit in (fm.get("watchlist_hits") or [])[:10]:
+                if not isinstance(hit, dict):
+                    continue
+                htitle = _s(hit.get("title"))
+                hdate = _s(hit.get("date"))
+                matched = [_s(m) for m in (hit.get("matched") or []) if _s(m)]
+                countries = [_s(c) for c in (hit.get("countries") or []) if _s(c)]
+                eid = fm_target
+                for m in matched:
+                    deid = graph.find_by_domain(m)
+                    if deid:
+                        eid = deid
+                        break
+                if not eid:
+                    continue
+                emit(
+                    entity_id=eid,
+                    kind="nordic_incident_hit",
+                    key=_s(hit.get("id")) or f"{hdate}:{htitle[:40]}",
+                    severity="high",
+                    confidence=0.78,
+                    source_repo="FM CyberSecurity (CC BY 4.0)",
+                    title=f"Nordisk hændelse matcher watchlist: {htitle[:75]}",
+                    detail=f"Dato: {hdate or '-'} · land: {', '.join(countries) or '-'} · match: {', '.join(matched) or '-'}",
+                    pivot_from=f"FM CyberSecurity -> {eid}",
                     evidence=[
-                        f"Source: {src} · Published: {_s(item.get('published')) or '-'}",
-                        f"Matched stack: {', '.join(stacks) or '-'}",
-                        f"CVEs: {', '.join(cves) or '-'}",
-                        link,
+                        f"Attribution: {_s(hit.get('attribution')) or 'FM CyberSecurity (CC BY 4.0)'}",
+                        f"Date: {hdate or '-'} · Countries: {', '.join(countries) or '-'}",
+                        f"Matched: {', '.join(matched) or '-'}",
+                        _s(hit.get("summary")),
+                        _s(hit.get("source_url")),
                     ],
                 )
+        dhd = ndi.get("dhd_dk") or {}
+        if isinstance(dhd, dict):
+            for dom_row in (dhd.get("domains") or [])[:10]:
+                if not isinstance(dom_row, dict):
+                    continue
+                ddom = _s(dom_row.get("domain"))
+                regs = [_s(r) for r in (dom_row.get("regressions") or []) if _s(r)]
+                if not ddom or not regs:
+                    continue
+                deid = graph.find_by_domain(ddom) or person_eid
+                if not deid:
+                    continue
+                for reg in regs:
+                    emit(
+                        entity_id=deid,
+                        kind="dk_dns_regression",
+                        key=f"{ddom}:{reg}",
+                        severity="medium",
+                        confidence=0.85,
+                        source_repo="dhd.dk (.dk DNS history)",
+                        title=f".dk DNS/mail-regression på {ddom}: {reg}",
+                        detail=f"Tredjeparts-scan ({_s(dom_row.get('scanned_at')) or '-'} vs {_s(dom_row.get('previous_scanned_at')) or '-'})",
+                        pivot_from=f"dhd.dk -> {ddom}",
+                        evidence=[
+                            f"Source: {_s(dom_row.get('source')) or 'dhd.dk (third-party .dk zone scan)'}",
+                            f"Scanned at: {_s(dom_row.get('scanned_at')) or '-'}",
+                            f"Previous scan: {_s(dom_row.get('previous_scanned_at')) or '-'}",
+                            f"Regression: {reg}",
+                        ],
+                        verify_cmd=f"dig +short DNSKEY {ddom} && dig +short TXT _dmarc.{ddom}",
+                    )
 
     # 8d. Login-free Telegram t.me/s/ previews (only high-signal watchlist/phone/artex hits)
     tgp = ext.get("telegram_preview") or {}

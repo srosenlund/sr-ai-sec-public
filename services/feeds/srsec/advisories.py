@@ -1,9 +1,12 @@
-"""Danish and European security advisories via public RSS feeds (no API key).
+"""Danish, Nordic, and European security advisories via public RSS feeds (no API key).
 
-Sources (verified live 2026-12-27):
+Sources (verified live 2026-12-28):
 - SAMSIK (Styrelsen for Samfundssikkerhed): https://samsik.dk/rss
 - DKCERT news: https://www.cert.dk/news/rss
 - CERT-EU Security Advisories: https://cert.europa.eu/publications/security-advisories-rss
+- NSM Norway vulnerability advisories: https://nsm.no/rss/sarbarhetsvarsler-fra-nsm
+- CERT-SE RSS: https://www.cert.se/feed/rss.xml
+- NCSC-FI English RSS: https://www.kyberturvallisuuskeskus.fi/feed/rss/en
 """
 
 from __future__ import annotations
@@ -35,13 +38,20 @@ DEFAULT_FEEDS: tuple[dict[str, str], ...] = (
         "name": "CERT-EU",
         "url": "https://cert.europa.eu/publications/security-advisories-rss",
     },
+    {"id": "nsm-no", "name": "NSM Norway", "url": "https://nsm.no/rss/sarbarhetsvarsler-fra-nsm"},
+    {"id": "cert-se", "name": "CERT-SE", "url": "https://www.cert.se/feed/rss.xml"},
+    {
+        "id": "ncsc-fi",
+        "name": "NCSC-FI",
+        "url": "https://www.kyberturvallisuuskeskus.fi/feed/rss/en",
+    },
 )
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
 _CRITICAL_RE = re.compile(
-    r"(?<![a-z0-9])(critical|kritisk|aktivt|active exploitation|zero-day|0-day)(?![a-z0-9])",
+    r"(?<![a-z0-9])(critical|kritisk|alvorlig|allvarlig|aktivt|active exploitation|zero-day|0-day)(?![a-z0-9])",
     re.IGNORECASE,
 )
 
@@ -205,12 +215,41 @@ def collect(
     def _sort_key(item: dict) -> tuple[str, int, str]:
         return (item["published"], 1 if item["critical"] else 0, item["title"])
 
-    stack_matches = sorted([i for i in all_items if i["stack"]], key=_sort_key, reverse=True)
-    recent = sorted(
-        [i for i in all_items if i["published"] and i["published"] >= cutoff],
-        key=_sort_key,
-        reverse=True,
-    )
+    def _dedupe_by_cve(items: list[dict]) -> list[dict]:
+        """Deduplicate advisories sharing the same CVE set across agencies.
+
+        Preserves the newest/highest-priority item and attaches `also_reported_by`
+        with any other agency names covering the same CVE.
+        """
+        ordered = sorted(items, key=_sort_key, reverse=True)
+        out: list[dict] = []
+        cve_index: dict[str, dict] = {}
+        for raw in ordered:
+            item = dict(raw)
+            item["also_reported_by"] = list(raw.get("also_reported_by") or [])
+            cves = [str(c).upper() for c in (item.get("cves") or []) if c]
+            existing = None
+            for c in cves:
+                if c in cve_index:
+                    existing = cve_index[c]
+                    break
+            if existing is not None:
+                src = item.get("source") or ""
+                if src and src != existing.get("source") and src not in existing["also_reported_by"]:
+                    existing["also_reported_by"].append(src)
+                if item.get("critical") and not existing.get("critical"):
+                    existing["critical"] = True
+                for st in item.get("stack") or []:
+                    if st not in existing["stack"]:
+                        existing["stack"].append(st)
+                continue
+            out.append(item)
+            for c in cves:
+                cve_index.setdefault(c, item)
+        return out
+
+    stack_matches = _dedupe_by_cve([i for i in all_items if i["stack"]])
+    recent = _dedupe_by_cve([i for i in all_items if i["published"] and i["published"] >= cutoff])
 
     return {
         "status": overall,
