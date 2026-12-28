@@ -11,10 +11,21 @@
         sources: "Kilder",
         console: "Konsollen",
       },
+      onboard: {
+        title: "Valgfri sign-up & API-nøgle onboarding",
+        sub: "Alle kerne-feeds kræver nul nøgler. Indtast aldrig API-nøgler i en AI-chat — brug den lokale wizard, som gemmer dem sikkert i .env (chmod 600, gitignored).",
+        foot: "Verificér derefter nøglerne uden at udskrive værdier: uv run python scripts/onboard.py --check",
+        cards: [
+          { name: "XposedOrNot Domain", badge: "Gratis · DNS TXT", env: "XPOSEDORNOT_API_KEY", desc: "Verificerede domæne-breaches & maskerede eksponerede adresser.", url: "https://xposedornot.com/domain", cta: "Opret & verificér domæne ↗" },
+          { name: "Shadowserver", badge: "Gratis · ansøgning", env: "SHADOWSERVER_API_KEY", desc: "Daglige botnet-, sinkhole- & compromised-website rapporter.", url: "https://www.shadowserver.org/what-we-do/network-reporting/get-reports/", cta: "Ansøg om gratis rapporter ↗" },
+          { name: "Have I Been Pwned", badge: "Betalt · Pwned 1+", env: "HIBP_API_KEY", desc: "Pr.-email breaches, pastes & stealer-log opslag.", url: "https://haveibeenpwned.com/API/Key", cta: "Køb API-nøgle ↗" },
+          { name: "GitHub Posture", badge: "Gratis · gh CLI", env: "SRSEC_GH_OWNERS", desc: "Gitleaks, secret scanning & CI-pinning på offentlige repos.", url: "https://cli.github.com/", cta: "Opsæt gh auth login ↗" },
+        ],
+      },
       shots: {
         badge: "Demo-data · Fiktiv dansk SMV (NordicSafe ApS / Maja Lindholm)",
         title: "Se konsollen i aktion",
-        sub: "Ægte 1440×900 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.",
+        sub: "Ægte 1024×640 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.",
         openFull: "Åbn fuld størrelse ↗",
         tOverview: "Overblik",
         tFindings: "Fund & kontekst",
@@ -58,7 +69,7 @@
         copy: "Kopiér prompt",
         copied: "Kopieret!",
         s1t: "Klon & opret lokal watchlist",
-        s1p: "config/watchlist.yaml er gitignored, så dine egne domæner og e-mails aldrig pushes til GitHub.",
+        s1p: "config/watchlist.yaml og .env er gitignored, så dine egne domæner, mails og API-nøgler aldrig pushes til GitHub.",
         s2t: "Start konsollen lokalt",
         s2p: "Kører på http://127.0.0.1:8787/ med indbygget 6-timers autonom opdatering og ingen cloud-lagring.",
         s3t: "Triage med konkret kontekst",
@@ -75,20 +86,23 @@ Interview mig kort om:
 4. Mine e-mailadresser
 5. Den tech-stack vi faktisk kører i produktion
 
-Opret derefter config/watchlist.yaml (den er gitignored), kør uv sync --group dev og start konsollen lokalt med uv run python scripts/serve_ui.py.
-Når første scanning er færdig, gennemgå mine 5 vigtigste fund på dansk — og skelne tydeligt mellem bekræftede live-risici og ren watchlist-støj.`,
+Opret derefter config/watchlist.yaml (den er gitignored), kør uv sync --group dev og start konsollen lokalt med uv run python scripts/serve_ui.py (alle 20+ kerne-feeds kører uden nøgler).
+Når første scanning er færdig:
+- Gennemgå mine 5 vigtigste fund på dansk — og skelne tydeligt mellem bekræftede live-risici og ren watchlist-støj.
+- Kør derefter uv run python scripts/onboard.py --list-providers og hjælp mig med at oprette de valgfri kilder (XposedOrNot, Shadowserver, HIBP, GitHub CLI). BED MIG ALDRIG om at indsætte API-nøgler i chatten — lad mig køre uv run python scripts/onboard.py lokalt og bekræft bagefter med uv run python scripts/onboard.py --check.`,
           },
           chatgpt: {
             title: "ChatGPT / Codex",
             note: "Brug Codex til at køre direkte lokalt — eller brug ChatGPT Plus til at generere din config/watchlist.yaml og tolke dine fund.",
             prompt: `Hjælp mig med at tage open-source repoet https://github.com/srosenlund/sr-ai-sec-public i brug lokalt på min egen maskine.
 1. Stil mig spørgsmål så du kan lave en komplet config/watchlist.yaml til min person, mine selskaber, mine egne domæner, mine e-mails og min tech stack (ingen passwords eller API-nøgler).
-2. Giv mig de præcise terminal-kommandoer til macOS/Linux for at klone repoet, installere med uv og starte http://127.0.0.1:8787/.
-3. Fortæl mig bagefter hvilke 3 ting jeg skal tjekke først i konsollens faner: Infected Machines, Findings & Triage og SMB Scorecard.`,
+2. Giv mig de præcise terminal-kommandoer til macOS/Linux for at klone repoet, installere med uv og starte http://127.0.0.1:8787/ på de 20+ gratis nul-nøgle feeds.
+3. Guid mig bagefter gennem de valgfri sign-up kilder (XposedOrNot DNS-verifikation, Shadowserver, HIBP, GitHub CLI) via uv run python scripts/onboard.py og scripts/onboard.py --check (jeg må aldrig indsætte API-nøgler her i chatten).
+4. Fortæl mig hvilke 3 ting jeg skal tjekke først i konsollens faner: Infected Machines, Findings & Triage og SMB Scorecard.`,
           },
           cli: {
             title: "CLI (3 kommandoer)",
-            note: "Kræver kun Python 3.12+ og uv. Alle kjerne-feeds fungerer uden API-nøgler.",
+            note: "Kræver kun Python 3.12+ og uv. Alle kerne-feeds fungerer uden API-nøgler.",
             prompt: `git clone https://github.com/srosenlund/sr-ai-sec-public.git
 cd sr-ai-sec-public
 cp config/watchlist.example.yaml config/watchlist.yaml
@@ -187,10 +201,21 @@ uv run python scripts/serve_ui.py`,
         sources: "Sources",
         console: "Console",
       },
+      onboard: {
+        title: "Optional sign-up & API-key onboarding",
+        sub: "Every core feed works with zero keys. Never paste API keys into an AI chat — use the local wizard to save them safely into .env (chmod 600, gitignored).",
+        foot: "Verify configured keys without printing secret values: uv run python scripts/onboard.py --check",
+        cards: [
+          { name: "XposedOrNot Domain", badge: "Free · DNS TXT", env: "XPOSEDORNOT_API_KEY", desc: "Verified domain breaches & masked exposed addresses.", url: "https://xposedornot.com/domain", cta: "Sign up & verify domain ↗" },
+          { name: "Shadowserver", badge: "Free · application", env: "SHADOWSERVER_API_KEY", desc: "Daily botnet, sinkhole & compromised-website reports.", url: "https://www.shadowserver.org/what-we-do/network-reporting/get-reports/", cta: "Apply for free reports ↗" },
+          { name: "Have I Been Pwned", badge: "Paid · Pwned 1+", env: "HIBP_API_KEY", desc: "Per-email breaches, pastes & stealer-log checks.", url: "https://haveibeenpwned.com/API/Key", cta: "Get API key ↗" },
+          { name: "GitHub Posture", badge: "Free · gh CLI", env: "SRSEC_GH_OWNERS", desc: "Gitleaks, secret scanning & CI pinning on public repos.", url: "https://cli.github.com/", cta: "Set up gh auth login ↗" },
+        ],
+      },
       shots: {
         badge: "Demo data · Fictional Danish SMB (NordicSafe ApS / Maja Lindholm)",
         title: "See the console in action",
-        sub: "Real 1440×900 screenshots from the local Falcon-inspired UI running a 100% fictional demo profile — click a tab to explore each view.",
+        sub: "Real 1024×640 screenshots from the local Falcon-inspired UI running a 100% fictional demo profile — click a tab to explore each view.",
         openFull: "Open full size ↗",
         tOverview: "Overview",
         tFindings: "Findings & context",
@@ -234,7 +259,7 @@ uv run python scripts/serve_ui.py`,
         copy: "Copy prompt",
         copied: "Copied!",
         s1t: "Clone & create local watchlist",
-        s1p: "config/watchlist.yaml is gitignored so your domains and emails are never pushed to GitHub.",
+        s1p: "config/watchlist.yaml and .env are gitignored so your domains, emails, and API keys are never pushed to GitHub.",
         s2t: "Start the console locally",
         s2p: "Binds strictly to http://127.0.0.1:8787/ with a built-in 6-hour autonomous scheduler and zero cloud storage.",
         s3t: "Triage with real context",
@@ -251,16 +276,19 @@ Briefly interview me about:
 4. My email addresses
 5. The tech stack we actually run in production
 
-Then create config/watchlist.yaml (gitignored), run uv sync --group dev, and start the console locally with uv run python scripts/serve_ui.py.
-Once the first scan finishes, walk me through my top 5 findings in plain English — clearly separating confirmed live risks from watchlist-only noise.`,
+Then create config/watchlist.yaml (gitignored), run uv sync --group dev, and start the console locally with uv run python scripts/serve_ui.py (all 20+ core feeds need zero keys).
+Once the first scan finishes:
+- Walk me through my top 5 findings in plain English — clearly separating confirmed live risks from watchlist-only noise.
+- Then run uv run python scripts/onboard.py --list-providers and guide me through optional sign-up providers (XposedOrNot, Shadowserver, HIBP, GitHub CLI). NEVER ask me to paste API keys into the chat — tell me to run uv run python scripts/onboard.py locally and verify with uv run python scripts/onboard.py --check.`,
           },
           chatgpt: {
             title: "ChatGPT / Codex",
             note: "Use Codex to execute locally — or ChatGPT Plus to generate your config/watchlist.yaml and interpret your results.",
             prompt: `Help me run the open-source repo https://github.com/srosenlund/sr-ai-sec-public locally on my own machine.
 1. Ask me the questions needed to build a clean config/watchlist.yaml for my person, companies, owned domains, emails, and tech stack (no passwords or API keys).
-2. Give me the exact macOS/Linux commands to clone the repo, install dependencies with uv, and launch http://127.0.0.1:8787/.
-3. Explain the top 3 things I should check first across Infected Machines, Findings & Triage, and SMB Scorecard.`,
+2. Give me the exact macOS/Linux commands to clone the repo, install dependencies with uv, and launch http://127.0.0.1:8787/ on the 20+ free zero-key feeds.
+3. Then guide me through optional sign-up providers (XposedOrNot DNS verification, Shadowserver, HIBP, GitHub CLI) using uv run python scripts/onboard.py and scripts/onboard.py --check (never ask me to paste API keys into this chat).
+4. Explain the top 3 things I should check first across Infected Machines, Findings & Triage, and SMB Scorecard.`,
           },
           cli: {
             title: "CLI (3 commands)",
@@ -436,6 +464,13 @@ uv run python scripts/serve_ui.py`,
         .join("");
     }
 
+    const onboardEl = document.getElementById("onboard-grid");
+    if (onboardEl && tr.onboard && tr.onboard.cards) {
+      onboardEl.innerHTML = tr.onboard.cards
+        .map((c) => `<div class="onboard-card"><span class="pill pill-cyan">${esc(c.badge)}</span><h4>${esc(c.name)}</h4><p>${esc(c.desc)}</p><code style="font-size:11px;color:var(--muted)">${esc(c.env)}</code><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600">${esc(c.cta)}</a></div>`)
+        .join("");
+    }
+
     renderSetupPanel();
     renderShotPanel();
     renderSources();
@@ -509,7 +544,14 @@ uv run python scripts/serve_ui.py`,
   document.querySelectorAll("[data-setup-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       setupTab = btn.getAttribute("data-setup-tab") || "claude";
-      renderSetupPanel();
+      const onboardEl = document.getElementById("onboard-grid");
+    if (onboardEl && tr.onboard && tr.onboard.cards) {
+      onboardEl.innerHTML = tr.onboard.cards
+        .map((c) => `<div class="onboard-card"><span class="pill pill-cyan">${esc(c.badge)}</span><h4>${esc(c.name)}</h4><p>${esc(c.desc)}</p><code style="font-size:11px;color:var(--muted)">${esc(c.env)}</code><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600">${esc(c.cta)}</a></div>`)
+        .join("");
+    }
+
+    renderSetupPanel();
     });
   });
 

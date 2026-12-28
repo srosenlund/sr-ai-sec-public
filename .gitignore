@@ -9,7 +9,11 @@ __pycache__/
 .cache/
 out/
 
-# config/watchlist.yaml is tracked: public names/domains only, never secrets.
+# Personal watchlist, suppressions & local API keys (never commit)
+config/watchlist.yaml
+config/suppressions.yaml
+.env
+.env.local
 
 # TeleScope runtime state and credentials (never commit)
 services/telegram-telescope/.env
@@ -18,6 +22,5 @@ services/telegram-telescope/data/*
 !services/telegram-telescope/data/.gitkeep
 *.session
 *.session-journal
-out/
 services/telegram-telescope/data/deepdarkcti_telegram_seed.json
 services/telegram-telescope/config/config.draft.json

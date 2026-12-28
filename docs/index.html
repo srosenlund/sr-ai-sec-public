@@ -123,7 +123,7 @@
             <span class="step-num">1</span>
             <div>
               <h4 data-i18n="setup.s1t">Klon &amp; opret lokal watchlist</h4>
-              <p data-i18n="setup.s1p">config/watchlist.yaml er gitignored, så dine egne domæner og e-mails aldrig pushes til GitHub.</p>
+              <p data-i18n="setup.s1p">config/watchlist.yaml og .env er gitignored, så dine egne domæner, mails og API-nøgler aldrig pushes til GitHub.</p>
             </div>
           </div>
           <div class="step-item">
@@ -140,6 +140,18 @@
               <p data-i18n="setup.s3p">Hvert fund forklarer præcis hvor i dit univers det rammer — og skiller ægte eksponering fra støj.</p>
             </div>
           </div>
+        </div>
+
+        <div class="onboard-box">
+          <div class="onboard-head">
+            <div>
+              <h3 data-i18n="onboard.title">Valgfri sign-up &amp; API-nøgle onboarding</h3>
+              <p data-i18n="onboard.sub">Alle kerne-feeds kræver nul nøgler. Indtast aldrig API-nøgler i en AI-chat — brug den lokale wizard, som gemmer dem sikkert i .env (chmod 600, gitignored).</p>
+            </div>
+            <code class="cmd-chip">uv run python scripts/onboard.py</code>
+          </div>
+          <div class="grid-4" id="onboard-grid"></div>
+          <p class="onboard-foot" data-i18n="onboard.foot">Verificér derefter nøglerne uden at udskrive værdier: uv run python scripts/onboard.py --check</p>
         </div>
       </div>
     </section>
@@ -212,7 +224,7 @@
         <div class="section-head">
           <div class="demo-badge" data-i18n="shots.badge">Demo-data · Fiktiv dansk SMV (NordicSafe ApS / Maja Lindholm)</div>
           <h2 data-i18n="shots.title">Se konsollen i aktion</h2>
-          <p data-i18n="shots.sub">Ægte 1440×900 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.</p>
+          <p data-i18n="shots.sub">Ægte 1024×640 screenshots fra den lokale Falcon-inspirerede UI mod en 100 % fiktiv demo-profil — klik på en fane for at udforske visningerne.</p>
         </div>
 
         <div class="tab-bar" role="tablist" id="shot-tabs">
