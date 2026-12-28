@@ -1,3 +1,0 @@
-[submodule "services/telegram-telescope/vendor/TeleScope"]
-	path = services/telegram-telescope/vendor/TeleScope
-	url = https://github.com/controllocked/TeleScope.git

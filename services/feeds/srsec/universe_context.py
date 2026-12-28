@@ -1,8 +1,8 @@
 """Universe context & asset attribution engine (pure stdlib, offline-safe).
 
-Maps every finding to concrete locations inside Stefan's real universe:
+Maps every finding to concrete locations inside your real universe:
 - Observed live hosts from surface_deep & deep_scans JSON reports
-- Live/gated services from fleet/catalog.json (when explicitly supplied)
+- Live/gated services from service catalog JSON (when explicitly supplied)
 - Local sibling repo manifests (package.json, pyproject.toml, Dockerfile,
   docker-compose*.yml) when explicitly supplied
 - Watchlist declarations (config/watchlist.yaml)

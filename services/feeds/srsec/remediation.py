@@ -298,7 +298,7 @@ def build_remediations(findings: list[dict], entities: list[dict], digest: dict 
                         why=f"{bname} eksponerede adgangskoder for {acct}.",
                         steps="1. Skift adgangskoden på den berørte tjeneste og alle steder den er genbrugt. 2. Slå MFA til (helst passkey/authenticator). 3. Gennemgå login-historik for ukendte sessioner.",
                         fix=(f"# {acct} — {bname} (adgangskoder eksponeret)\n"
-                             "[ ] Ny unik adgangskode i Bitwarden\n[ ] Skift genbrugte adgangskoder\n[ ] MFA/passkey aktiveret\n[ ] Ukendte sessioner logget ud"),
+                             "[ ] Ny unik adgangskode i din password manager\n[ ] Skift genbrugte adgangskoder\n[ ] MFA/passkey aktiveret\n[ ] Ukendte sessioner logget ud"),
                     ))
                 else:
                     items.append(_item(
@@ -306,9 +306,9 @@ def build_remediations(findings: list[dict], entities: list[dict], digest: dict 
                         effort="10 min", risk_drop=3,
                         title=f"Tjek genbrug af login efter {bname}-lækket ({acct})",
                         why=f"{bname} lækkede e-mail, navn, brugernavn og profiler, men ingen adgangskoder, så risikoen er målrettet phishing.",
-                        steps="1. Bekræft i Bitwarden at adgangskoden til kontoen ikke er genbrugt. 2. Bekræft at MFA er slået til. 3. Vær ekstra skeptisk over for mails der bruger dit navn/brugernavn.",
+                        steps="1. Bekræft i din password manager at adgangskoden til kontoen ikke er genbrugt. 2. Bekræft at MFA er slået til. 3. Vær ekstra skeptisk over for mails der bruger dit navn/brugernavn.",
                         fix=(f"# {acct} — {bname} (ingen adgangskoder eksponeret)\n"
-                             "[ ] Ingen genbrug af adgangskode (Bitwarden > Password health)\n"
+                             "[ ] Ingen genbrug af adgangskode (password manager > Password health)\n"
                              "[ ] MFA aktiveret på mailkontoen\n"
                              "[ ] Vær opmærksom på phishing der bruger navn/brugernavn\n"
                              "[ ] Rotation kun nødvendig hvis adgangskoden er genbrugt"),
@@ -320,8 +320,8 @@ def build_remediations(findings: list[dict], entities: list[dict], digest: dict 
                 kind=kind, entity_id=eid, entity_label=label, key="hibp", severity="info", effort="10 min", risk_drop=1,
                 title="Aktivér HIBP e-mail-, paste- og stealer-log-tjek",
                 why="Uden HIBP-nøgle tjekkes kun det offentlige breach-katalog, ikke konto-, paste- og stealer-log-opslag.",
-                steps="1. Opret en HIBP API-nøgle (Pwned 1 eller højere). 2. Gem den i Bitwarden i folderen grok som HIBP_API_KEY. 3. Næste kørsel aktiverer opslagene automatisk.",
-                fix="Gem HIBP_API_KEY i Bitwarden (folder: grok) -> aktiverer automatisk e-mail-, paste- og stealer-log-tjek",
+                steps="1. Opret en HIBP API-nøgle (Pwned 1 eller højere). 2. Sæt den i miljøet som HIBP_API_KEY. 3. Næste kørsel aktiverer opslagene automatisk.",
+                fix="Sæt HIBP_API_KEY i miljøet -> aktiverer automatisk e-mail-, paste- og stealer-log-tjek",
             ))
             continue
 

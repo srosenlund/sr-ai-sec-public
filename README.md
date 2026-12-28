@@ -6,7 +6,10 @@ Infostealers, SaaS breaches, typosquatted phishing domains, and AI-accelerated C
 
 This open-source blueprint gives you a **CrowdStrike-inspired local console (`127.0.0.1`)** built on free, zero-auth threat intelligence feeds and defensive checks. No cloud SaaS, no tracking, no stolen passwords stored — run it locally in 5 minutes with **Claude**, **ChatGPT**, or the CLI.
 
-👉 **[Interactive Setup Guide (DA | EN) → srosenlund.github.io/sr-ai-sec-public](https://srosenlund.github.io/sr-ai-sec-public/)**
+👉 **[Interactive Setup Guide & Screenshots (DA | EN) → srosenlund.github.io/sr-ai-sec-public](https://srosenlund.github.io/sr-ai-sec-public/)**
+
+![sr-ai-sec-public demo overview](docs/assets/overview.png)
+*Demo data: fictional Danish SMB (`NordicSafe ApS` / `Maja Lindholm`).*
 
 ---
 

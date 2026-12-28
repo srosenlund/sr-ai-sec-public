@@ -40,7 +40,7 @@ DEFAULT_STATE = ROOT / "out" / "telegram_preview_state.json"
 DEFAULT_CONFIG = ROOT / "services" / "telegram-telescope" / "config" / "config.example.json"
 
 PREVIEW_URL = "https://t.me/s/{username}"
-USER_AGENT = "Mozilla/5.0 (compatible; sr-sec-app/0.1)"
+USER_AGENT = "Mozilla/5.0 (compatible; sr-ai-sec-public/1.0)"
 CATEGORIES = ("watchlist", "phone", "artex", "stealer", "creds", "cve", "iab")
 
 _MSG_BLOCK_RE = re.compile(

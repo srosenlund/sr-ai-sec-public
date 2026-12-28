@@ -1,7 +1,7 @@
 """Have I Been Pwned (HIBP) integration.
 
 Public (no key): GET /api/v3/latestbreach and /api/v3/breaches (catalogue count + newest).
-Keyed (HIBP_API_KEY, e.g. from Bitwarden): breachedaccount, pasteaccount and
+Keyed (HIBP_API_KEY, from environment): breachedaccount, pasteaccount and
 stealerlogsbyemail for each watchlist e-mail, stealerlogsbywebsite for each domain.
 Without a key the keyed part reports status "awaiting_api_key".
 
@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://haveibeenpwned.com/api/v3"
-UA = "sr-sec-app"
+UA = "sr-ai-sec-public"
 
 
 def _get(path: str, key: str | None = None, timeout: float = 20) -> tuple[int | None, object, str]:

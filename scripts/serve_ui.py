@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local web UI server for sr-sec-app (127.0.0.1 only, zero extra dependencies).
+"""Local web UI server for sr-ai-sec-public (127.0.0.1 only, zero extra dependencies).
 
 Usage:
   uv run python scripts/serve_ui.py
@@ -246,7 +246,7 @@ def _make_handler(
     ui_dir = root / "ui"
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "sr-sec-app-ui/1.0"
+        server_version = "sr-ai-sec-public-ui/1.0"
 
         def log_message(self, fmt: str, *args) -> None:  # noqa: A002
             sys.stderr.write(f"[sr-sec-ui] {self.address_string()} {fmt % args}\n")
@@ -620,7 +620,7 @@ def main(argv: list[str] | None = None) -> int:
         auto_interval_hours=args.interval_hours,
     )
     url = f"http://{args.host}:{httpd.server_address[1]}/"
-    print(f"sr-sec-app UI listening on {url}")
+    print(f"sr-ai-sec-public UI listening on {url}")
     if args.interval_hours > 0:
         print(f"Autonomous scheduler active: every {args.interval_hours:g}h (incl. deep_scan)")
 

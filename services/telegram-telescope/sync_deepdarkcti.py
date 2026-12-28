@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "sr-sec-app/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "sr-ai-sec-public/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", errors="replace")
 

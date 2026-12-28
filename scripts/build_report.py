@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a standalone offline HTML report for sr-sec-app.
+"""Generate a standalone offline HTML report for sr-ai-sec-public.
 
 Usage:
   uv run python scripts/build_report.py --out out/report.html

@@ -287,7 +287,7 @@ def test_correlate_deep_scan_deduplicates_and_gates_mitre():
         }
     }
     corr = correlate.correlate(digest, wl)
-    ds_findings = [f for f in corr["findings"] if f["source_repo"] == "sr-sec-app/deep_scan"]
+    ds_findings = [f for f in corr["findings"] if f["source_repo"] == "sr-ai-sec/deep_scan"]
     kinds = {f["kind"] for f in ds_findings}
     assert kinds == {"exposed_sensitive_file", "csp_weak_or_missing"}
     env_f = next(f for f in ds_findings if f["kind"] == "exposed_sensitive_file")
