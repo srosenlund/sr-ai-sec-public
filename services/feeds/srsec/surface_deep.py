@@ -53,7 +53,7 @@ DEFAULT_SUBDOMAIN_WORDLIST: tuple[str, ...] = (
     "mta-sts", "autodiscover", "cdn", "static", "assets", "media", "files", "dev",
     "staging", "stage", "test", "qa", "preview", "sandbox", "beta", "demo", "internal",
     "intranet", "vpn", "remote", "portal", "dashboard", "console", "panel", "studio",
-    "cms", "crm", "erp", "finance", "finance-os", "some-os", "billing", "pay",
+    "cms", "crm", "erp", "finance", "billing", "pay",
     "checkout", "support", "help", "kb", "search", "graphql", "ws", "webhook",
     "webhooks", "hooks", "events", "analytics", "metrics", "grafana", "sentry", "git",
     "gitlab", "ci", "coder", "fleet", "db", "postgres", "supabase", "vault", "secrets",
@@ -63,7 +63,7 @@ DEFAULT_SUBDOMAIN_WORDLIST: tuple[str, ...] = (
 PRIORITY_LABELS = (
     "dev", "staging", "stage", "test", "qa", "preview", "sandbox", "coder",
     "admin", "internal", "debug", "api", "app", "os", "lp", "lps", "portfolio",
-    "finance", "some", "mcp", "auth", "login", "mail", "bounce", "www",
+    "finance", "mcp", "auth", "login", "mail", "bounce", "www",
 )
 DKIM_SELECTORS = (
     "selector1", "selector2", "google", "default", "k1", "dkim", "s1", "s2", "mail", "resend", "pm",

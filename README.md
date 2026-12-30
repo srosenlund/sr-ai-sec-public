@@ -33,7 +33,7 @@ cp config/watchlist.example.yaml config/watchlist.yaml
 uv run python scripts/serve_ui.py
 ```
 
-Open **`http://127.0.0.1:8787/`** — the built-in autonomous scheduler refreshes feeds & deep scans every 6 hours, or click **Scan now** on demand.
+Open **`http://127.0.0.1:8787/`** — the built-in autonomous scheduler refreshes feeds & deep scans every 6 hours, or click **Scan now** on demand. *(The first full scan across all 20+ feeds and deep checks typically takes 1–3 minutes; CLI runs stream live progress to `stderr`, pass `--quiet` to suppress.)*
 
 ### Using Claude Code or ChatGPT?
 Open the repo with your AI assistant and say:

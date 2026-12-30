@@ -20,6 +20,7 @@ Ask for (never invent):
   uv run python scripts/serve_ui.py
   ```
 - The UI runs strictly on `http://127.0.0.1:8787/` with a live `DA | EN` switcher and an autonomous 6-hour scheduler.
+- The first full scan across all 20+ feeds and deep checks typically takes **1–3 minutes** (progress lines stream to `stderr` when running `services/feeds/run_all.py`).
 
 ## 3. Optional sign-up & API-key provider onboarding (never paste keys in chat!)
 After the user sees their first live results, offer to activate any of the 4 optional providers:

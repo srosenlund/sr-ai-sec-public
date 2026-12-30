@@ -17,12 +17,13 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor, as_completed  # noqa: E402
 
 from srsec import (  # noqa: E402
     advisories, breaches, correlate as correlate_mod, deep_scan, dnstwist_lookalikes, env_loader, github_posture, hibp, hudsonrock,
@@ -445,6 +446,12 @@ def render_markdown(digest: dict) -> str:
 
 
 
+def _progress(msg: str, quiet: bool = False) -> None:
+    """Write live scan progress to stderr so stdout digests stay machine-readable."""
+    if not quiet:
+        print(f"[sr-ai-sec] {msg}", file=sys.stderr, flush=True)
+
+
 def prune_ssvc_table(digest: dict) -> None:
     """Keep only SSVC lookup rows referenced by current pocindex CVEs (saves ~290 KB)."""
     ext = digest.get("extensions") or {}
@@ -470,13 +477,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--history-dir", default=str(Path(__file__).resolve().parents[2] / "out"), help="directory for findings_history.json, daily_trends.json and telegram_preview_state.json")
     ap.add_argument("--suppressions", default=str(Path(__file__).resolve().parents[2] / "config" / "suppressions.yaml"), help="YAML file with versioned false-positive / baseline suppression rules")
     ap.add_argument("--out", help="write digest to this file instead of stdout")
+    ap.add_argument("--quiet", action="store_true", help="suppress progress lines on stderr")
     args = ap.parse_args(argv)
 
+    t_start = time.monotonic()
     hist_dir = Path(args.history_dir)
     wl_path = Path(args.watchlist)
     if not wl_path.exists():
         wl_path = Path("config/watchlist.example.yaml")
     wl = load_watchlist(wl_path)
+    _progress(f"Starting scan for {len(wl.domains)} domain(s) (first full run typically takes 1-3 min)...", args.quiet)
 
     digest: dict = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -504,20 +514,29 @@ def main(argv: list[str] | None = None) -> int:
         "identity_intel": lambda: identity_intel.collect(wl),
     }
     results: dict = {}
-    with ThreadPoolExecutor(len(jobs)) as ex:
-        futs = {name: ex.submit(fn) for name, fn in jobs.items() if name not in args.skip}
-        for name, fut in futs.items():
+    selected_jobs = {name: fn for name, fn in jobs.items() if name not in args.skip}
+    total_jobs = len(selected_jobs)
+    with ThreadPoolExecutor(max(1, total_jobs)) as ex:
+        futs = {ex.submit(fn): (name, time.monotonic()) for name, fn in selected_jobs.items()}
+        done_count = 0
+        for fut in as_completed(futs):
+            name, started = futs[fut]
+            done_count += 1
             try:
                 results[name] = fut.result()
+                status_label = "ok"
             except Exception as e:  # keep the other feeds running
                 results[name] = {"error": f"{type(e).__name__}: {e}"}
                 errors += 1
+                status_label = "error"
+            _progress(f"Feed done ({done_count}/{total_jobs}): {name} ({status_label}, {time.monotonic() - started:.1f}s)", args.quiet)
     for name in ("pocindex", "ransomware", "breaches", "surface"):
         if name in results:
             digest[name] = results[name]
 
     ext_names = ("dnstwist", "mail_audit", "ssvc", "footprint", "hibp", "hudsonrock", "xon_domain", "advisories", "nordic_dk_intel", "telegram_preview", "github_posture", "identity_intel")
     if "extensions" not in args.skip and (any(n in results for n in ext_names) or "surface_deep" not in args.skip or "shadowserver" not in args.skip):
+        _progress("Running reputation, deep surface & web crawl...", args.quiet)
         ext = {n: results[n] for n in ext_names if n in results}
         surface = results.get("surface") or {}
         ok_surface = "error" not in surface
@@ -637,6 +656,7 @@ def main(argv: list[str] | None = None) -> int:
                 break
     projects_root = root_dir.parent if root_dir.parent.is_dir() else None
     ext_dict = digest.setdefault("extensions", {})
+    _progress("Running SBOM, infected machines & correlation...", args.quiet)
     if "sbom_audit" not in args.skip:
         try:
             ext_dict["sbom_audit"] = sbom_audit.collect(projects_root)
@@ -698,6 +718,7 @@ def main(argv: list[str] | None = None) -> int:
     except OSError:
         pass
 
+    _progress(f"Scan complete in {time.monotonic() - t_start:.1f}s -> {hist_dir / 'latest_digest.json'}", args.quiet)
     text = json.dumps(digest, indent=2, ensure_ascii=False) if args.format == "json" else render_markdown(digest)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)

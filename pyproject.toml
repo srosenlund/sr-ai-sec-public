@@ -2,7 +2,7 @@
 name = "sr-ai-sec-public"
 version = "0.1.0"
 description = "Open-source local autonomous AI security & attack surface console for founders and SMBs (EASM, darkweb/infostealers, SBOM CVEs, CIS/NIS2 scorecard)"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 dependencies = [
   "checkdmarc>=6.0.4",
   "dnstwist>=20250130",
@@ -22,3 +22,6 @@ addopts = "-q"
 
 [tool.uv]
 package = false
+override-dependencies = [
+  "soupsieve>=4.1.6",
+]

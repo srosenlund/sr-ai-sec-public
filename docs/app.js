@@ -71,7 +71,7 @@
         s1t: "Klon & opret lokal watchlist",
         s1p: "config/watchlist.yaml og .env er gitignored, så dine egne domæner, mails og API-nøgler aldrig pushes til GitHub.",
         s2t: "Start konsollen lokalt",
-        s2p: "Kører på http://127.0.0.1:8787/ med indbygget 6-timers autonom opdatering og ingen cloud-lagring.",
+        s2p: "Kører på http://127.0.0.1:8787/ med indbygget 6-timers autonom opdatering og ingen cloud-lagring. Første fulde scan tager typisk 1–3 minutter med løbende fremdrift.",
         s3t: "Triage med konkret kontekst",
         s3p: "Hvert fund forklarer præcis hvor i dit univers det rammer — og skiller ægte eksponering fra støj.",
         tabs: {
@@ -102,7 +102,7 @@ Når første scanning er færdig:
           },
           cli: {
             title: "CLI (3 kommandoer)",
-            note: "Kræver kun Python 3.12+ og uv. Alle kerne-feeds fungerer uden API-nøgler.",
+            note: "Kræver kun Python 3.12–3.14 og uv. Alle kerne-feeds fungerer uden API-nøgler. Første fulde scan tager typisk 1–3 min. med fremdriftslinjer.",
             prompt: `git clone https://github.com/srosenlund/sr-ai-sec-public.git
 cd sr-ai-sec-public
 cp config/watchlist.example.yaml config/watchlist.yaml
@@ -261,7 +261,7 @@ uv run python scripts/serve_ui.py`,
         s1t: "Clone & create local watchlist",
         s1p: "config/watchlist.yaml and .env are gitignored so your domains, emails, and API keys are never pushed to GitHub.",
         s2t: "Start the console locally",
-        s2p: "Binds strictly to http://127.0.0.1:8787/ with a built-in 6-hour autonomous scheduler and zero cloud storage.",
+        s2p: "Binds strictly to http://127.0.0.1:8787/ with a built-in 6-hour autonomous scheduler and zero cloud storage. The first full scan typically takes 1–3 minutes with live progress.",
         s3t: "Triage with real context",
         s3p: "Every finding shows exactly where in your universe it applies — separating live exposure from noise.",
         tabs: {
@@ -292,7 +292,7 @@ Once the first scan finishes:
           },
           cli: {
             title: "CLI (3 commands)",
-            note: "Requires only Python 3.12+ and uv. Every core feed works with zero API keys.",
+            note: "Requires only Python 3.12–3.14 and uv. Every core feed works with zero API keys. The first full scan typically takes 1–3 min. with live progress.",
             prompt: `git clone https://github.com/srosenlund/sr-ai-sec-public.git
 cd sr-ai-sec-public
 cp config/watchlist.example.yaml config/watchlist.yaml
