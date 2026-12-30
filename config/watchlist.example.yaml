@@ -1,0 +1,175 @@
+# sr-ai-sec-public watchlist example.
+# Copy to config/watchlist.yaml (gitignored) and replace with your own name, companies, domains & emails.
+person: "Alex Morgan"
+
+domains:
+  - acme-studio.example
+  - acme-labs.example
+  - northstar.example
+  - northstar.com
+  - craftco.example
+
+# Optional extra live/gated hosts probed directly by surface_deep (e.g. app.yourcompany.com).
+extra_hosts: []
+
+# Addresses checked with XposedOrNot / Hudson Rock / HIBP (never committed in config/watchlist.yaml).
+emails:
+  - alex@acme-studio.example
+  - alex@northstar.example
+
+# Optional public office/home/VPN/Tailscale exit IPv4 addresses checked against
+# infostealer (Hudson Rock Cavalier) and botnet/C2 feeds (Feodo, Spamhaus DROP, ET, CINS).
+network_ips: []
+
+# Auto-detect the current outbound WAN IP locally for infostealer/C2 checks (never committed).
+detect_wan_ip: true
+
+# Names/aliases identifying you or your organisations (ransomware leak sites, Telegram alerts).
+keywords:
+  - alex morgan
+  - alexmorgan
+  - acme studio
+  - acme labs
+  - northstar co
+  - craftco
+
+# Public AI-agent offensive framework keywords matched against Telegram/deepdarkCTI channel names.
+threat_keywords:
+  - artex
+  - baarai
+  - scopeweaver
+  - antifox
+  - shrike
+  - arkex
+  - kestrel
+
+# Products you actually run. Matched (word-bounded) against pocindex/KEV product/vendor/title.
+tech_stack:
+  - nextjs
+  - postgresql
+  - openssh
+  - nginx
+  - tailscale
+  - chrome
+  - supabase
+  - vercel
+  - node
+  - deno
+  - python
+  - react
+  - tailwindcss
+
+# Unified entity graph (bidirectional links computed automatically by srsec.entities).
+entities:
+  - id: person:alex
+    type: person
+    label: Alex Morgan
+    aliases:
+      - alexmorgan
+    links:
+      - email:alex-work
+      - phone:alex-mobile
+      - company:acme-labs
+      - company:northstar
+      - company:craftco
+      - domain:acme-studio.example
+
+  - id: email:alex-work
+    type: email
+    label: alex@acme-studio.example
+    value: alex@acme-studio.example
+    links:
+      - person:alex
+      - domain:acme-studio.example
+
+  - id: email:alex-ns
+    type: email
+    label: alex@northstar.example
+    value: alex@northstar.example
+    links:
+      - company:northstar
+      - domain:northstar.com
+
+  - id: phone:alex-mobile
+    type: phone
+    label: "+4555501234"
+    value: "+4555501234"
+    links:
+      - person:alex
+
+  - id: company:acme-labs
+    type: company
+    label: Acme Labs
+    aliases:
+      - acmelabs
+      - acme-labs
+    tech_stack:
+      - nextjs
+      - postgresql
+      - openssh
+      - nginx
+      - tailscale
+      - chrome
+      - supabase
+      - vercel
+      - node
+      - deno
+      - python
+    links:
+      - domain:acme-labs.example
+      - person:alex
+
+  - id: company:northstar
+    type: company
+    label: Northstar Co
+    aliases:
+      - northstar
+      - northstar-co
+    links:
+      - domain:northstar.example
+      - domain:northstar.com
+      - person:alex
+
+  - id: company:craftco
+    type: company
+    label: CraftCo
+    aliases:
+      - craftco
+    links:
+      - domain:craftco.example
+      - person:alex
+
+  - id: domain:acme-studio.example
+    type: domain
+    label: acme-studio.example
+    value: acme-studio.example
+    links:
+      - person:alex
+
+  - id: domain:acme-labs.example
+    type: domain
+    label: acme-labs.example
+    value: acme-labs.example
+    links:
+      - company:acme-labs
+
+  - id: domain:northstar.example
+    type: domain
+    label: northstar.example
+    value: northstar.example
+    links:
+      - company:northstar
+
+  - id: domain:northstar.com
+    type: domain
+    label: northstar.com
+    value: northstar.com
+    links:
+      - company:northstar
+
+  - id: domain:craftco.example
+    type: domain
+    label: craftco.example
+    value: craftco.example
+    links:
+      - company:craftco

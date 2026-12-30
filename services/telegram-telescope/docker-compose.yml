@@ -1,0 +1,13 @@
+# Optional TeleScope configuration for sr-ai-sec-public.
+# Upstream repository (not vendored): https://github.com/controllocked/TeleScope
+# Clone it into ./vendor/TeleScope if you want optional login-based monitoring on a dedicated account.
+services:
+  telescope:
+    build: .
+    image: sr-ai-sec-public/telescope:local
+    restart: "no"
+    env_file:
+      - .env
+    volumes:
+      - ./config/config.json:/app/config.json:ro
+      - ./data:/app/data

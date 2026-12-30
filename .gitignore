@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Local feed cache and generated output
+.cache/
+out/
+
+# Personal watchlist, suppressions & local API keys (never commit)
+config/watchlist.yaml
+config/suppressions.yaml
+.env
+.env.local
+
+# TeleScope runtime state and credentials (never commit)
+services/telegram-telescope/.env
+services/telegram-telescope/config/config.json
+services/telegram-telescope/data/*
+!services/telegram-telescope/data/.gitkeep
+*.session
+*.session-journal
+services/telegram-telescope/data/deepdarkcti_telegram_seed.json
+services/telegram-telescope/config/config.draft.json
